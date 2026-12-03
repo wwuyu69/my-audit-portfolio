@@ -1,55 +1,50 @@
-# 上游沟通草稿 — 建议增加 SECURITY.md / 披露渠道
+# 上游沟通草稿 — 建议补充 SECURITY.md
 
 | 项 | 值 |
 |---|---|
-| 状态 | **未发送（Draft）** |
-| 生成日期 | 2026-12-03 |
-| 目标对象 | `gear-foundation/vara-eth-cross-ping`（上游维护者 / Gear Technologies） |
-| 用途 | 仅作为"若决定联系上游时应说什么"的文本存档 |
-| 是否含漏洞细节 | **否**。全文不包含任何发现、行号、复现步骤或修复代码 |
-| 最终决定 | 综合评估后**暂不发送**，原因见文末「决策记录」 |
+| 状态 | 未发送 |
+| 日期 | 2026-12-03 |
+| 对象 | `gear-foundation/vara-eth-cross-ping` 维护者 |
+| 用途 | 如果决定联系上游，准备说什么 |
+| 是否含漏洞细节 | 不含。全文没有发现、行号、复现步骤或补丁 |
 
 ---
 
-## 1. 拟议标题（二选一）
+## 拟议标题
 
-- `Add SECURITY.md / vulnerability disclosure channel`
-- `docs: add security policy and private reporting contact`
+`docs: add a security policy / private reporting contact`
 
-## 2. 拟议正文
+## 拟议正文
 
 > Hi maintainers,
 >
-> Thanks for publishing this cross-chain ping example — it reads clearly and the separation between the Vara program, the relayer and the Ethereum receiver makes the flow easy to follow. It is a genuinely useful reference for teams starting on the Vara ↔ Ethereum bridge.
+> I've been going through this ping example and it's a clean reference for the Vara ↔ Ethereum flow — the split between the Vara program, the relayer and the Ethereum receiver makes it easy to follow.
 >
-> I noticed the repository does not currently include a `SECURITY.md`, a security contact, or GitHub private vulnerability reporting. Since this repo is explicitly positioned as a starting point for "more advanced cross-chain applications (tokens, DeFi, NFT, etc.)", readers may copy the receiver contract into projects that handle value. A short security policy would help those readers know where to send a report instead of opening a public issue.
+> One thing I noticed: there's no `SECURITY.md` and no private reporting channel. The repo is positioned as a starting point for apps that handle tokens or NFTs, so people will likely copy the receiver into projects where value is at stake. A short policy would give them somewhere to send a report instead of opening a public issue.
 >
-> A minimal `SECURITY.md` could cover:
+> Something minimal would do:
 >
-> - a contact address or a link to GitHub's private vulnerability reporting;
-> - scope: which parts are maintained here (contracts, relayer) and which are handled by the bridge protocol itself;
-> - whether reports about *example/reference code* are welcome, and expected response times.
+> - a contact, or a link to GitHub's private vulnerability reporting;
+> - what's maintained here (contracts, relayer) vs. what the bridge protocol handles;
+> - whether reports about reference code are welcome, and how fast you normally reply.
 >
-> I have no specific report to file at this time — this is a process suggestion only, and I am not asking you to change any code.
+> I don't have a report to file right now. This is only a process suggestion, and I'm not asking for any code change.
 >
-> Thanks for your time.
+> Thanks.
 
-## 3. 拟议附注（如维护者回复询问细节时才会使用）
+## 如果对方回复了
 
-> 若维护者建立渠道并主动询问，可在其确认的范围内提供最小复现与修复建议；在此之前不主动附加任何技术细节。
+只在他们建立的渠道里、按他们确认的范围提供最小复现和修复建议。在此之前不加任何技术细节。
 
-## 4. 明确不放入本文本的内容
+## 刻意不写进去的东西
 
-- 任何具体缺陷描述、文件路径或行号；
-- 任何 PoC、复现步骤或测试代码；
-- 任何修复补丁；
-- 任何"这会导致 XX 后果"的影响推断。
+- 具体缺陷、文件路径、行号
+- PoC、复现步骤、测试代码
+- 修复补丁
+- "这会导致什么后果"之类的推断
 
-## 5. 决策记录
+## 为什么最后没发
 
-| 时间 | 决策 |
-|---|---|
-| 2026-12-03 | 起草本文本，作为"发现 → 尝试建立披露渠道 → 公开"链条中的中间环节备选 |
-| 2026-12-03 | 综合评估后**决定不发送**：该项目为公开练习/参考代码，无披露政策亦非拒绝披露；主动开 issue 会打扰维护者并可能被解读为对示例代码的过度要求。改为在本地证据包中留档本文本，并在 `disclosure_log.md` §2 记录该事实 |
+起草之后我权衡了一下：这是公开的示例代码，项目没有拒绝披露，只是没设渠道。主动开 issue 会打扰维护者，也容易被当成对示例代码提要求。于是决定不发，把草稿留在本地，并把这个决定记进 `disclosure_log.md` 的 §2。
 
-> 说明：保留本文本的目的不是"以后再发"，而是让审查日志中的"未联系维护者"这一状态是**经过考虑的选择**，而非疏漏。任何读者都可以据此判断：审查者意识到该渠道缺失，并主动权衡过是否应当创建它。
+留这份草稿的意义不在于"以后再发"，而在于让"没有联系维护者"这个状态看起来是**想过之后的决定**，而不是疏忽。

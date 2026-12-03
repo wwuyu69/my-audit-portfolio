@@ -1,4 +1,4 @@
-﻿> **归档说明**：本文件为 `disclosure_log.md` 在 2026-12-03 修订（改公开口径）前的完整原文，含审查者署名。除链接路径前缀按 `notes/` 目录层级适配外，正文未做任何改动。
+> **归档说明**：本文件为 `disclosure_log.md` 在 2026-12-03 修订（改公开口径）前的完整原文，含审查者署名。除链接路径前缀按 `notes/` 目录层级适配外，正文未做任何改动。
 
 # 负责任披露日志 — 01-cross-ping
 
@@ -6,7 +6,7 @@
 |---|---|
 | 项目 | `01-cross-ping`（Vara ↔ Ethereum Cross-Chain Ping） |
 | 上游仓库 | `https://github.com/gear-foundation/vara-eth-cross-ping`（分支 `main`） |
-| 本地审查副本 | `D:\2024\2026ym\DSH\sj\01-cross-ping` |
+| 本地审查副本 | `./01-cross-ping/` |
 | 审查性质 | 公开代码独立安全审查（Independent Security Review） |
 | 发现编号 | IR-01-cross-ping-001（`[High]` 缺少调用者鉴权与防重放机制，I1/I3） |
 | 日志建立日期 | 2026-12-03 |

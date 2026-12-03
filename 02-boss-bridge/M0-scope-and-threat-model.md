@@ -55,9 +55,9 @@
 | `L1Token.sol` / `TokenFactory.sol` | — | 内容一致（仅 CRLF 差异） |
 | `README.md` | `Commit Hash: TBD` | `Commit Hash: 07af2165...`，新增 Token Compatibility / Getting Started 等段落 |
 
-即：本地 `src/L1BossBridge.sol` 已是**修复后**版本，直接对工作区做复现会漏掉一类"非标准 ERC20 返回值处理"问题。为后续里程碑建立无歧义基线，已将固定 commit 的 4 个 in-scope 文件落到 `audit-baseline/07af2165/src/`（与上游 raw 内容逐字节对齐，仅 LF 行尾）。
+即：上游工作副本（本地克隆）的 `src/L1BossBridge.sol` 已是**修复后**版本，直接对它做复现会漏掉一类"非标准 ERC20 返回值处理"问题。为后续里程碑建立无歧义基线，已将固定 commit 的 4 个 in-scope 文件落到本仓库 `src/`（固定 commit 快照，与上游 raw 内容逐字节对齐，仅 LF 行尾）。
 
-审查基线规则：**所有结论只对 `audit-baseline/07af2165/` 生效**；工作区 `src/` 仅用于对照漂移与跑测试。
+审查基线规则：**所有结论只对本仓库的固定 commit 快照（`src/`，commit `07af21653ab3e8a8362bf5f63eb058047f562375`）生效**；上游工作副本仅用于对照漂移。
 
 ## 3. 威胁模型（攻击者 = 普通以太坊用户，无特权角色）
 
@@ -117,8 +117,8 @@ Owner ──> pause / unpause / setSigner
 - 不可获得 owner / operator 私钥，不可修改链下服务
 - 可部署辅助合约（用于回调、授权、代付），可用闪电贷式资金放大
 
-## 4. 下一步（M1 后半 / M2 入口）
+## 4. 后续验证方向
 
-1. 在 `audit-baseline/07af2165/` 上建立 foundry 工程（remapping 指向 `lib/`），跑通 `forge build` / `forge test`，确认 8 个既有测试的通过基线。
+1. 在固定 commit 快照（`src/`）上建立 foundry 工程（remapping 指向 `lib/`），跑通 `forge build` / `forge test`，确认既有测试（实际 18 个用例）的通过基线。
 2. 逐条为 §3.4 不变式写"应当成立"的 fork 测试，先证伪再定级。
 3. 出金签名建模：把 I3 的一次性/域绑定要求形式化为测试断言，作为后续 severity 判定的锚点。

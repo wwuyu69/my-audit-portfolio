@@ -23,7 +23,7 @@ test/kit/
 ```bash
 # 1) 复制骨架（只复制 kit，不要复制 .template）
 cp -r my-audit-portfolio/templates/foundry-invariant-kit/test/kit \
-      my-audit-portfolio/03-sdl-ccip/audit-baseline/<commit>/test/kit
+      my-audit-portfolio/03-sdl-ccip/test/kit
 
 # 2) 确认 remapping 与 solc 版本
 #    foundry.toml 至少要有：

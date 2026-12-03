@@ -2,9 +2,9 @@
 
 - 项目：`01-cross-ping`（Vara → Ethereum Ping）
 - 上游：`https://github.com/gear-foundation/vara-eth-cross-ping`（`main`）
-- 依据：M0 范围（`M0-scope.md`）——深度审查对象 A1–A5，Rust 侧只读，桥协议本体为外部信任假设
-- 规范基准：Vara 官方 [Vara → Ethereum App Guide](https://wiki.vara.network/docs/vara-network/bridge/developer-guide-vara-eth)（下称"官方参考实现"）。该文档明确：`BeefyClient` 认证 Vara 终局性，`MessageQueue` 校验叶子在已注册 root 中的包含性并派发，**"Your application still decides which source actor and payload it accepts"** —— 即应用层认证是接收方义务，不是桥的义务。
-- 阶段约束：本文件只给威胁模型、不变式与代码嫌疑位置；不含完整攻击路径与修复代码。
+- 依据：M0 范围（`M0-scope.md`），深度审查对象 A1–A5，Rust 侧只读，桥协议本体为外部信任假设
+- 规范基准：Vara 官方 [Vara → Ethereum App Guide](https://wiki.vara.network/docs/vara-network/bridge/developer-guide-vara-eth)（下称"官方参考实现"）。该文档明确：`BeefyClient` 认证 Vara 终局性，`MessageQueue` 校验叶子在已注册 root 中的包含性并派发，**"Your application still decides which source actor and payload it accepts"**，即应用层认证是接收方义务，不是桥的义务。
+- 阶段约束：这份文件只给威胁模型、不变式与代码嫌疑位置；不含完整攻击路径与修复代码。
 
 ---
 
@@ -21,11 +21,11 @@
 
 ### 1.2 资产（按被破坏后的影响排序）
 
-1. **`PongEmitted` 事件的真实性**——它是本项目唯一的对外状态转移产物。任何下游消费方（索引器、后端、未来的资产释放逻辑）只能看到这个事件。事件一旦可被任意地址伪造，"跨链到达"这一事实就失去意义。
-2. **应用层幂等性**——同一条逻辑消息被计用多次。样例本身只是 emit，但这是"ping→pong"模板被复制到代币/NFT/积分场景时的直接放大器。
-3. **中继参数的语义正确性**（`nonce` / `blockNumber` / `messageHash` 三元组）——错误组合会让诚实 relayer 提交一个"proof 合法但对应另一条消息"的调用。
-4. **Relayer 私钥与交易序列**——单点、热私钥、无最小权限。
-5. **运维者与用户的"已投递"认知**——`txHash` 被当作终局确认。
+1. **`PongEmitted` 事件的真实性**，它是本项目唯一的对外状态转移产物。任何下游消费方（索引器、后端、未来的资产释放逻辑）只能看到这个事件。事件一旦可被任意地址伪造，"跨链到达"这一事实就失去意义。
+2. **应用层幂等性**，同一条逻辑消息被计用多次。样例本身只是 emit，但这是"ping→pong"模板被复制到代币/NFT/积分场景时的直接放大器。
+3. **中继参数的语义正确性**（`nonce` / `blockNumber` / `messageHash` 三元组），错误组合会让诚实 relayer 提交一个"proof 合法但对应另一条消息"的调用。
+4. **Relayer 私钥与交易序列**，单点、热私钥、无最小权限。
+5. **运维者与用户的"已投递"认知**，`txHash` 被当作终局确认。
 
 ### 1.3 核心风险点（3 个，按信任链顺序）
 
@@ -57,7 +57,7 @@ A2 的双 Map 只在**哈希**这一个维度做匹配（`vara.ts:54,56,72,75`�
 ### I0 — 源端语义基线（Read-Only 参照，非缺陷判定对象）
 源端发出的跨链消息必须满足：`payload` 恰为 32 字节的源 actor 标识、`destination` 为预期接收合约、`nonce` 为桥返回的**完整**值。
 - 强制点：`cross-ping/app/src/lib.rs:54`（`payload = exec::program_id()`）、`:76`（`nonce.as_u64()`）、`ping-receiver` 侧的长度/类型校验。
-- 现状：**部分**。`payload` 恒等于 program_id ⇒ **同一程序发出的所有 ping 的 payload 完全相同**，payload 本身不携带消息唯一性；官方的 `pingId` 语义在此被"程序身份"替代，唯一性只能由桥 nonce 提供。`nonce` 经 `as_u64()` 收窄，而官方要求保留完整 `U256`（`bigint`，非 `number`）。
+- 现状：**部分**。`payload` 恒等于 program_id，因此**同一程序发出的所有 ping 的 payload 完全相同**，payload 本身不携带消息唯一性；官方的 `pingId` 语义在此被"程序身份"替代，唯一性只能由桥 nonce 提供。`nonce` 经 `as_u64()` 收窄，而官方要求保留完整 `U256`（`bigint`，非 `number`）。
 
 ### I1 — 调用者真实性：`handleMessage` 只能由已配置的 MessageQueue 代理调用
 - 强制点：`ping-receiver/contracts/ping-receiver.sol:11`（函数入口，需 `msg.sender` 断言）+ 需要构造期注入的不可变 `messageQueue` 地址（合约当前无构造函数）。
@@ -67,13 +67,13 @@ A2 的双 Map 只在**哈希**这一个维度做匹配（`vara.ts:54,56,72,75`�
 ### I2 — 源链身份绑定：接收方只接受来自预期 Vara actor 的消息
 - 强制点：`A1:11`（`source` 与预期 actor 比较）+ `payload` 的长度/内容校验（`A1:11` 的第二个参数当前无名、被丢弃）。
 - 现状：**缺失（完全）**。`A1:11` 直接采用调用者提供的 `sender`；`A1:13` 将其原样写进事件，无任何期望值可比。relayer 侧的 `CROSS_PING_PROGRAM_ID`（`A4:7`）只用于 Sails IDL 订阅（`A2:29`），**不参与**对 `source` 的任何断言，也不校验 `destination`。
-- 补充：由于 `payload` 被丢弃（`A1:11`），"payload 完整性"这一条在当前实现中**不可判定**——合约没有任何机会检查它。
+- 补充：由于 `payload` 被丢弃（`A1:11`），"payload 完整性"这一条在当前实现中**不可判定**，合约没有任何机会检查它。
 - 证据锚点：`A1:11-13`；`A4:7`；`A2:27-29`；`A3:13-25`。
 
 ### I3 — 应用层幂等：同一逻辑消息至多产生一次效果
 - 强制点：`A1` 需要一条按消息标识索引的已处理记录（storage mapping）+ 重复判定（`A1:9-13` 区域整体）。
 - 现状：**缺失（链上）/ 部分（中继）**。
-  - 链上：`A1:9-13` 无 storage、无 `received` 集，事件与状态无关联；重复调用 ⇒ 重复 `PongEmitted`。当前唯一的防重放依赖是桥 nonce（T1/T2 承担），而官方明确建议**应用层再用自己的 ID 防一次**，理由是同一逻辑动作可能在两个不同 nonce 下被发送。
+  - 链上：`A1:9-13` 无 storage、无 `received` 集，事件与状态无关联，重复调用就会重复 `PongEmitted`。当前唯一的防重放依赖是桥 nonce（T1/T2 承担），而官方明确建议**应用层再用自己的 ID 防一次**，理由是同一逻辑动作可能在两个不同 nonce 下被发送。
   - 中继：`A2:13-14` 的两个 `Map` 是**进程内易失状态**，重启即清空；`A2:58,77` 匹配后即 `delete`；`A3` 全流程无幂等键、无持久化、无重试对账。
 - 证据锚点：`A1:9-13`；`A2:13-14,56-63,75-83`；`A3:9-35`。
 
@@ -88,7 +88,7 @@ A2 的双 Map 只在**哈希**这一个维度做匹配（`vara.ts:54,56,72,75`�
 ### I5 — 可确认性：只有"链上效果"才算投递成功
 - 强制点：`A3:27-31`（成功分支应回读 receipt，匹配 `MessageProcessed` 与接收方事件/状态，而非仅打印 `txHash`）；`A2:56-63`（匹配后应保留可对账的记录而非 `delete`）。
 - 现状：**缺失**。`A3:27` 仅判断 `result.error`；`A3:30` 只打印 `txHash`；`A3:21` 的 `wait: true` 语义（等注册 vs 等 maturity）未经核实；`A2:58,77` 在派发后即销毁关联状态，失败后无法重放或对账。
-- 后果定位：这属于**报告面**缺陷——它不制造伪造，但会让"已投递"与"已入队"混为一谈，进而掩盖 I1–I4 的触发。
+- 后果定位：这属于**报告面**缺陷，它不制造伪造，但会让"已投递"与"已入队"混为一谈，进而掩盖 I1–I4 的触发。
 
 ### I6 — 配置完整性：缺失/错误配置必须 fail-closed
 - 强制点：`A4:5-11`（每个 `process.env` 读取后的存在性与格式校验）、`A5:11`（私钥）、`A2:23`（RPC URL）、`A4:10`（MQ 代理地址必须与链上真实代理一致）。
@@ -116,7 +116,7 @@ A2 的双 Map 只在**哈希**这一个维度做匹配（`vara.ts:54,56,72,75`�
 
 ## 3. 与 M0 登记项的收敛
 
-M0 §3.5 登记的"接口契约差异"在此**关闭**：`ping-receiver.sol:11` 的签名 `handleMessage(bytes32 source, bytes calldata payload)` 与官方文档规定的队列调用签名**一致**；差异仅在命名（README 称 `IMessageQueueReceiver`，合约自定义 `IMessageHandler`）与**语义**——官方参考接收器在同一签名下还有四条硬约束，本合约一条都没有。因此该项从"可能接不上线"降级为"接线正确、认证缺失"，归入 I1/I2。
+M0 §3.5 登记的"接口契约差异"在此**关闭**：`ping-receiver.sol:11` 的签名 `handleMessage(bytes32 source, bytes calldata payload)` 与官方文档规定的队列调用签名**一致**；差异仅在命名（README 称 `IMessageQueueReceiver`，合约自定义 `IMessageHandler`）与**语义**，官方参考接收器在同一签名下还有四条硬约束，本合约一条都没有。因此该项从"可能接不上线"降级为"接线正确、认证缺失"，归入 I1/I2。
 
 ## 4. M2 预告（不在本阶段展开）
 

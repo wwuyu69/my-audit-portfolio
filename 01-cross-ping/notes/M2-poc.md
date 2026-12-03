@@ -23,15 +23,15 @@
 - `payload` 用 40 字节随机数据传入，**无长度约束、无内容校验、被完全丢弃**
 - 重复调用：完全相同 `(source, payload)` 连发 3 次 → 3 个不同 txHash、3 次 `status = 1`、3 条事件不可区分（`distinct events = 1`）
 - 变体调用：同一 `source` + 5 种不同长度 payload → 5/5 成功
-- 结构证据：调用前后 `storage[0..3]` **全为 0** ⇒ 合约不存在"授权地址"与"已处理集合"两类状态
-- ABI 证据：外部函数仅 `handleMessage`，构造函数 **0 参数** ⇒ 无 `messageQueue` / `varaSource` 注入点
+- 结构证据：调用前后 `storage[0..3]` **全为 0**，因此合约不存在"授权地址"与"已处理集合"两类状态
+- ABI 证据：外部函数仅 `handleMessage`，构造函数 **0 参数**，因此无 `messageQueue` / `varaSource` 注入点
 
 ## 3. 可达性论证（为何这不是理论问题）
 
-1. 入口是 `external`（`ping-receiver.sol:11`），无 modifier、无 `require`、无 `msg.sender` 引用 ⇒ 可达集合 = 全网地址。
-2. 合约零存储（`ping-receiver.sol:8-13` 无状态变量）= 结构上无法表达"仅允许 X 调用"或"此消息已处理"，因此 I1/I3 的缺失不是遗漏某一行，而是**没有可承载该约束的数据结构**。
-3. 事件是唯一对外产物且不带任何调用者/来源凭证以外的信息 ⇒ 下游无法区分桥派发与 EOA 直调。
-4. 官方参考实现（[Vara → Ethereum App Guide](https://wiki.vara.network/docs/vara-network/bridge/developer-guide-vara-eth)）在同一签名下另有四条硬约束；本合约一条未实现 ⇒ 差异是被测实现自身的语义缺口，不是桥的接线问题。
+1. 入口是 `external`（`ping-receiver.sol:11`），无 modifier、无 `require`、无 `msg.sender` 引用，因此可达集合 = 全网地址。
+2. 合约零存储（`ping-receiver.sol:8-13` 没声明任何状态变量），结构上就没有"仅允许 X 调用"或"此消息已处理"的落点。I1/I3 缺的是数据结构，不是校验语句。
+3. 事件是唯一对外产物，除了调用者给的 `sender` 之外不带任何来源凭证，下游分不清桥派发和 EOA 直调。
+4. 官方参考实现（[Vara → Ethereum App Guide](https://wiki.vara.network/docs/vara-network/bridge/developer-guide-vara-eth)）在同一签名下另有四条硬约束，本合约一条没实现。差的不是桥的接线，是被测实现自己的语义。
 
 ## 4. 影响边界（严格限定，不外推）
 

@@ -1,6 +1,7 @@
 # M2 — 端到端攻击链与影响评估（02-boss-bridge）
 
-> 基线：`audit-baseline/07af2165/`（`07af21653ab3e8a8362bf5f63eb058047f562375`，solc 0.8.20）
+> 审查者：wuka (独立安全研究员)
+> 基线：固定 commit 快照 `src/`（`07af21653ab3e8a8362bf5f63eb058047f562375`，solc 0.8.20）
 > 工具链：Foundry 1.10.1；`src/` 全程只读；未查阅 `audit-data/` 官方报告
 > 全部 PoC 通过：`forge test --match-path "test/M2_*"` → **4 passed**
 
@@ -51,7 +52,7 @@
 设 vault 余额 `B`、`LIMIT = 100,000e18`。
 
 1. **单次空转上限**：`perCall = min(B, LIMIT − B)`。
-   - 下界来自 OZ `_update` 的余额检查（vault 至少有 amount）——M2 实测中我先按 `LIMIT − B` 取 59,000 直接撞出 `ERC20InsufficientBalance`，这是本轮的第二个自我修正点。
+   - 下界来自 OZ `_update` 的余额检查（vault 至少有 amount）：若按 `LIMIT − B` 取值，转账会直接触发 `ERC20InsufficientBalance`，因此单次上限被压缩为 `min(B, LIMIT − B)`。
    - 上界来自 `:59` 的限额检查。
    - 峰值在 `B = LIMIT/2 = 50,000 BBT` 处取得。
 2. **凭据无上界**：`credit(N) = N × perCall`，与抵押完全解耦 → **L2 供应量可被任意抬升**。
@@ -103,7 +104,7 @@
 | 项 | 内容 |
 | --- | --- |
 | PoC | `test/M2_end_to_end_attack.t.sol`（3 项）、`test/M2_I3_replay_ceiling.t.sol`（2 项），全部 PASS |
-| 日志 | `run-logs/C26-m2-poc.log`、`run-logs/C28-full-suite-m2.log` |
+| 复现 | `forge test --match-path "test/M2_*" -vv` → 4 passed |
 | 全量 | 41 tests：35 passed / 6 failed —— 6 个 failed 全是 M1 的 `_holds` 正向断言（按设计跑红） |
 | 假设 1 | 链下服务依据 `Deposit` 事件记账并据此签发提款（README 明示） |
 | 假设 2 | L2 侧合约未交付，属 out-of-scope；"L2 无限增发"的美元损失无法在本仓库量化，只能给链上可观测上界 |

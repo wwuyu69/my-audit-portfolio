@@ -1,7 +1,8 @@
 # M1 — 候选不变式 I1–I7 的测试化验证结果（02-boss-bridge）
 
+> 审查者：wuka (独立安全研究员)
 > 里程碑：M1（威胁模型 → 不变式 → 可执行断言）
-> 审查基线：`audit-baseline/07af2165/`（commit `07af21653ab3e8a8362bf5f63eb058047f562375`，solc 0.8.20）
+> 审查基线：固定 commit 快照 `src/`（commit `07af21653ab3e8a8362bf5f63eb058047f562375`，solc 0.8.20）
 > 工具链：Foundry `1.10.1`（官方 release，SHA256 已校验）
 > 纪律：`src/` 全程只读未改；未读取 `audit-data/` 官方报告；结论独立产出
 
@@ -46,7 +47,7 @@ forge test -vv                          # 全量：31 passed / 6 failed / 37 tot
 | 一份签名可触达的 vault 比例 | 100%（bridge 对 vault 授权 `type(uint256).max`） | `I6_poc_infiniteAllowanceMakesVaultAllOrNothing` |
 | 攻击者成本（I7） | 0（只消耗受害者额度） | `I7_poc_thirdPartySpendsVictimAllowance` |
 
-## 4. 可达性边界（M2 定级必须区分，本轮只标注不下结论）
+## 4. 可达性边界（定级前置条件）
 
 | ID | 前置条件 | 可达性 |
 | --- | --- | --- |
@@ -65,11 +66,9 @@ forge test -vv                          # 全量：31 passed / 6 failed / 37 tot
 | `test/base/Tokens.sol` | `FalseReturnToken` |
 | `test/baseline/{L1TokenBridge,TokenFactoryTest}.t.sol` | 上游 18 个用例移植，绿灯基线 |
 | `test/I1..I7_*.t.sol` | 7 个不变式文件，共 19 个用例 |
-| `run-logs/C18-baseline-ported.log` | 基线绿灯 |
-| `run-logs/C23-holds-track.log` | 正向轨 6 红 1 绿 |
-| `run-logs/C24-full-suite.log` | 全量 31/37 |
+| 复现 | `forge test -vv` → **46 passed / 6 failed / 52 total**（6 红为 `_holds` 轨的设计性结果） |
 
-## 6. 过程中修掉的 5 处测试侧缺陷（不涉及合约）
+## 6. 测试实现中的 5 处缺陷（不涉及合约）
 
 1. `view` 修饰符加到 `assertEq/assertTrue` 所在函数 → solc `Error 8961`（assert 会写日志，非 view）。
 2. I1 自转账路径在 vault 余额为 0 时被 OZ 余额检查挡住 → 先建立真实底仓。
@@ -77,7 +76,7 @@ forge test -vv                          # 全量：31 passed / 6 failed / 37 tot
 4. `abi.encode` 长度公式漏算 `bytes` 长度字（256 vs 224）。
 5. 同上，I7 日志计数与解码错位。
 
-## 7. 下一步（M2）
+## 7. 后续验证方向
 
 1. 为 I1 / I3 / I4 三条高可达路径写**端到端资金损失链**：入金 → 铸币凭据 → 出金 → 资金落袋，估算最大损失（受 `DEPOSIT_LIMIT` 与 vault 实际余额约束）。
 2. I2 需要把"链下去重"作为显式假设建模，否则只能标注为"依赖外部组件"。

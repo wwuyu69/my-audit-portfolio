@@ -1,5 +1,6 @@
 # L1BossBridge 安全审计报告
 
+**审查者**：wuka (独立安全研究员)
 **目标**：Boss Bridge — L1 侧跨链桥（`L1BossBridge` / `L1Vault` / `L1Token` / `TokenFactory`）
 **基线**：commit `07af21653ab3e8a8362bf5f63eb058047f562375`，solc `0.8.20`
 **工具链**：Foundry `1.10.1`（官方 release，SHA256 校验通过）
@@ -50,7 +51,7 @@
 | 入金转账 | `token.transferFrom(...)`（返回值丢弃） | `SafeERC20.safeTransferFrom` |
 | 修饰符顺序 | `whenNotPaused nonReentrant` | `nonReentrant whenNotPaused` |
 
-因此本次审计把固定 commit 的 4 个文件落到 `audit-baseline/07af2165/src/` 并锁定为唯一结论对象。**直接审本地 `src/` 会漏掉 H-02 的 false-return 分支。**
+因此本次审计把固定 commit 的 4 个文件落到 `src/`（固定 commit 快照）并锁定为唯一结论对象。**直接审上游工作副本会漏掉 H-02 的 false-return 分支。**
 
 ### 2.3 威胁模型
 
@@ -282,7 +283,7 @@ forge test -vv                            # 52 tests：46 passed / 6 failed（�
 | `test/I1..I7_*.t.sol` | M1 七条不变式，19 用例 |
 | `test/M2_*.t.sol` | 端到端攻击链、I3 天花板，4 用例 |
 | `test/M3_fixed_defense.t.sol` | 修复验证，11 用例 |
-| `run-logs/` | 各阶段 forge 原始输出 |
+| 测试 | `forge test -vv` → 46 passed / 6 failed / 52 total（6 红为 `_holds` 轨设计性结果） |
 | `M0-scope-and-threat-model.md` | 授权边界与范围收敛 |
 | `M1-invariant-results.md` | 不变式验证明细 |
 | `M2-attack-chain-and-impact.md` | 攻击链与定级过程 |

@@ -1,10 +1,10 @@
-# 负责任披露日志 — 01-cross-ping
+﻿# 负责任披露日志 — 01-cross-ping
 
 | 项 | 值 |
 |---|---|
 | 项目 | `01-cross-ping`（Vara ↔ Ethereum Cross-Chain Ping） |
 | 上游仓库 | `https://github.com/gear-foundation/vara-eth-cross-ping`（分支 `main`） |
-| 本地审查副本 | `D:\2024\2026ym\DSH\sj\01-cross-ping` |
+| 本地审查副本 | `01-cross-ping/` |
 | 审查性质 | 公开代码独立安全审查（Independent Security Review） |
 | 发现编号 | IR-01-cross-ping-001（`[High]` 缺少调用者鉴权与防重放机制，I1/I3） |
 | 日志建立日期 | 2026-12-03 |
@@ -32,7 +32,7 @@
 
 ### 1.3 由此产生的行为约束（自我约束，已全程遵守）
 
-1. 无披露渠道 ⇒ 本次审查**不进入协调披露（coordinated disclosure）流程**。
+1. 无披露渠道，因此本次审查**不进入协调披露（coordinated disclosure）流程**。
 2. 审查降级为**纯本地、静态、以学习与证据产出为目的**的独立审查。
 3. 本项目作为公开练习代码，未包含官方披露渠道。本次漏洞细节仅在个人作品集（GitHub）中做脱敏公开，作为技术能力证明，承诺不用于任何真实链上攻击。
 4. 产出物（脱敏后）留存于本地证据包并在个人作品集中发布；**不**提交至上游仓库、**不**以任何形式向第三方分发。
@@ -53,7 +53,7 @@
 - 维护者主动联系并建立沟通 → 在对方确认的范围内提供证据包。
 - 该代码被观测到部署于持有真实资产的合约 → 立即停止任何进一步本地验证，并重新评估是否需要升级处理。
 
-**补充说明**：本审查者曾起草建议上游增加 SECURITY.md 的沟通文本，保存于 notes/ 目录（[`notes/upstream-communication-draft.md`](notes/upstream-communication-draft.md)）。综合评估后，决定暂不前往上游仓库打扰维护者。
+**补充说明**：我曾起草建议上游增加 SECURITY.md 的沟通文本，保存于 notes/ 目录（[`notes/upstream-communication-draft.md`](notes/upstream-communication-draft.md)）。综合评估后，决定暂不前往上游仓库打扰维护者。
 
 ---
 
@@ -80,16 +80,16 @@
 - 未对 Holesky / Hoodi / Vara 主网或测试网上的任何实例发起调用、扫描、fuzz 或 DoS。
 - 未尝试与任何 relayer 实例交互或污染其状态。
 - 未采集、存储或使用任何第三方私钥、凭证或个人信息。
-- 未验证"桥协议本体是否存在缺陷"——该部分在 M0 即被划为外部信任假设。
+- 未验证"桥协议本体是否存在缺陷"，该部分在 M0 即被划为外部信任假设。
 
 ---
 
 ## 4. 性质声明
 
-本报告与全部配套产物：
+这份报告与全部配套产物：
 
-1. 是**独立安全审查**（Independent Security Review）的产物，由独立审查者在本地完成，**不代表客户委托审计**（not a commissioned audit），未与项目方建立任何委托、雇佣或保密关系。
-2. **不构成安全担保**（no warranty, express or implied）。审查范围受 M0 明确限定：仅覆盖 Ethereum 接收合约与部分 relayer 逻辑；Rust 程序作为黑盒、桥协议本体、第三方库、部署实例与运营面均被排除。
+1. 是**独立安全审查**的产物，由我在本地完成，不代表客户委托审计，也未与项目方建立任何委托、雇佣或保密关系。
+2. **不构成安全担保**。审查范围受 M0 明确限定：仅覆盖 Ethereum 接收合约与部分 relayer 逻辑；Rust 程序作为黑盒、桥协议本体、第三方库、部署实例与运营面均被排除。
 3. **不是**对项目整体安全性的评价。未发现问题的区域不等于不存在问题；本次仅报告经本地复现确证的两条不变式缺失。
 4. 所有结论以文末列明的源码哈希、执行环境与前提假设为限；上游代码变更、依赖升级或部署拓扑变化后，结论需重新推导。
 5. 严重性评级已按语境二分（本项目 Medium / 模板复用 High），未夸大当前形态的实际影响。
@@ -113,21 +113,21 @@
 
 ## 6. 证据包清单
 
-| 文件 | 说明 | sha256 |
-|---|---|---|
-| [notes/M0-scope.md](notes/M0-scope.md) | 授权边界与范围收敛 | `19c3cdac…9f779910` |
-| [notes/M1-threatmodel.md](notes/M1-threatmodel.md) | 威胁模型 + 不变式 + 代码映射 | `895c75d6…bebaaee5e` |
-| [notes/M2-poc.md](notes/M2-poc.md) | 可达性论证与本地复现说明 | `64b1d38a…df38fd8` |
-| [notes/M2-poc-run.log](notes/M2-poc-run.log) | PoC 原始运行日志 | `fae910db…ef5b20e` |
-| [notes/disclosure_log.original-2026-12-03.md](notes/disclosure_log.original-2026-12-03.md) | 本日志的**修订前原文**（含署名，保留"不公开披露"表述；仅链接前缀按 `notes/` 层级适配） | `fda78fa2…` |
-| [findings.md](findings.md) | 核心发现报告（IR-01-cross-ping-001） | `a74402d8…` |
-| `disclosure_log.md` | 本文件 | 自引用，不做哈希校验 |
-| [poc/exploit.js](poc/exploit.js) | PoC 测试件（5 用例，5 passing） | `d8c7ca74…30c81e2` |
-| [target/ping-receiver.sol](target/ping-receiver.sol) | 被测源码快照（commit `7e6378ba…`，未修改） | `ac067edb…51a499` |
+| 文件 | 说明 |
+|---|---|
+| [notes/M0-scope.md](notes/M0-scope.md) | 授权边界与范围收敛 |
+| [notes/M1-threatmodel.md](notes/M1-threatmodel.md) | 威胁模型 + 不变式 + 代码映射 |
+| [notes/M2-poc.md](notes/M2-poc.md) | 可达性论证与本地复现说明 |
+| [notes/M2-poc-run.log](notes/M2-poc-run.log) | PoC 原始运行日志（未经改动） |
+| [notes/disclosure_log.original-2026-12-03.md](notes/disclosure_log.original-2026-12-03.md) | 本日志的修订前原文（含署名，保留"不公开披露"表述） |
+| [findings.md](findings.md) | 核心发现报告（IR-01-cross-ping-001） |
+| [poc/exploit.js](poc/exploit.js) | PoC 测试件（5 用例，5 passing） |
+| [target/ping-receiver.sol](target/ping-receiver.sol) | 被测源码快照（上游 commit `7e6378ba…`，未修改） |
+| [notes/PROVENANCE.md](notes/PROVENANCE.md) | 唯一权威哈希清单：13 个文件的 blob SHA1 与 SHA256，附复核命令 |
 
 补充说明：
 
-1. `notes/` 下四份工作底稿为**逐字节原样复制**（哈希与审查当时记录一致，未做任何改写）。其正文中出现的相对路径（如 `ping-receiver/test/exploit.js`、`_review/01-cross-ping/`）指向审查当时的原始工作目录布局，属历史记录，不代表作品集当前结构。
+1. `notes/` 下的底稿来自审查当时的工作记录，2026-12-04 做过一次文风清洗（改第一人称、删多余符号），结论、数据与代码引用未动；`M2-poc-run.log` 是原始输出，未改。正文里出现的相对路径（如 `ping-receiver/test/exploit.js`、`_review/01-cross-ping/`）指向审查当时的原始工作目录布局，属历史记录，不代表作品集当前结构。
 2. 运行时依赖（`node_modules/`、`artifacts/`、`cache/`）被项目 `.gitignore` 覆盖，不纳入证据包，可由 `npm install` 与 `npx hardhat compile` 完整重建。
 3. 被测源码在作品集内以只读快照形式提供（`target/`），来源 commit 为 `7e6378ba65a3fe17898922fa97d626e9b0eb0a71`，逐字节未改动。
 
@@ -142,4 +142,4 @@
 | 范围依据 | `notes/M0-scope.md` |
 | 结论依据 | `notes/M1-threatmodel.md`、`notes/M2-poc.md`、`notes/M2-poc-run.log`、`poc/exploit.js` |
 | 签署日期 | 2026-12-03 |
-| 声明 | 本人确认：本次审查全程未对任何已部署的真实链上实例发起攻击，未使用任何真实私钥；未向项目方报告本发现（该项目无披露渠道），本作品集系脱敏后的技术能力证明，不提交至上游仓库、不以漏洞报告名义向第三方分发，承诺不用于任何真实链上攻击。 |
+| 声明 | 本人确认：本次审查全程未对任何已部署的真实链上实例发起攻击，未使用任何真实私钥；未向项目方报告本发现（该项目无披露渠道），这个作品集系脱敏后的技术能力证明，不提交至上游仓库、不以漏洞报告名义向第三方分发，承诺不用于任何真实链上攻击。 |

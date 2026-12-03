@@ -1,119 +1,117 @@
-# PROVENANCE — 证据包字节级溯源
+﻿# PROVENANCE — 证据包的字节级溯源
 
-本文件是 `01-cross-ping` 证据包的**防伪钢印**：它把某一具体提交里 13 个文件的 Git 对象 ID（blob SHA1）与内容哈希（SHA256）固化下来，使任何人无需信任本作品集的自述，就能独立验证"你看到的字节 = 我审查的字节"。
+这份清单的作用很简单：把 13 个文件的对象 ID 和内容哈希写死一次，让任何人不必信任我的自述，就能自己算一遍、对一遍。
 
-- 用途：可验证性（verifiability），不改变任何发现与评级
-- 建立时间：2026-12-03
-- 审查者：`wuka`（独立审查者，非项目方成员）
-
----
-
-## 1. 被固化的快照
-
-| 项 | 值 |
-|---|---|
-| 提交（commit） | `1e7c41e0593f86f1ca6d19b4d0271c76724b4683` |
-| 树（tree） | `da8369621c91a95079769b429cd033ac0e68ed48` |
-| 作者 / 提交者 | `wuka <wuka@example.com>` |
-| 提交时间 | `2026-12-03 22:08:50 +08:00`（UTC+8） |
-| 提交信息 | `Independent security review of 01-cross-ping (I1/I3)` |
-| 分支 | `main` |
-| 远程 | `https://github.com/wwuyu69/my-audit-portfolio.git` |
-| 文件数 | 13（本文件 `PROVENANCE.md` **不在**该提交内，见 §5） |
-
-这是本仓库的 **root-commit**（无父提交），因此 `git rev-parse HEAD` 等于该哈希本身，不存在"历史被改写"的歧义空间。
+- 用途：可验证性
+- 建立时间：2026-12-04（2026-12-03 首版的复查与重算）
+- 审查者：`wuka`
 
 ---
 
-## 2. 文件清单（13 项，按路径排序）
+## 1. 锚点在哪
 
-| # | 路径（相对仓库根） | 字节 | blob SHA1（Git 对象 ID） | SHA256（内容哈希） |
-|---|---|---|---|---|
-| 1 | `01-cross-ping/.gitattributes` | 731 | `a25724274579424212dc596e826d26251f1bb2ad` | `f8683ddd8ece80f29a46c91598c63cac8ebec24015a95c57ed25bf1ed6b1e450` |
-| 2 | `01-cross-ping/.gitignore` | 1690 | `707df2e3c35504607c6a7a89299d4493ed5b722c` | `3ff9f3c5b42343e57dac478e37f5232c81bb7bffbb0d398ef57d93c423e7785a` |
-| 3 | `01-cross-ping/README.md` | 13249 | `133d5067b83761090b86c2e089e77427edc7971e` | `084a39b727744a5d6bce777c80e5ee08d81893c150d3f72dd39ba3f91e38bb3e` |
-| 4 | `01-cross-ping/disclosure_log.md` | 10616 | `ac7b11a3c7bed036e4e559bca643645572ab67d8` | `fc2957b68a160bf6531eef0bb5339d8f3d85452d99cf172aa0bbedc3ec220874` |
-| 5 | `01-cross-ping/findings.md` | 16794 | `78cfdbeb7871bae8a968f66dcefc4cb5666a043d` | `a74402d8b982d11a4801f6fd115a65acc060165017ec3e84dd0e1ad476498dfe` |
-| 6 | `01-cross-ping/notes/M0-scope.md` | 10379 | `8da671a5d286e688bce1197260280c2e47616b8c` | `19c3cdac6e38942bc56078cb000a8740614ab4d56342d17efaf6c3229f779910` |
-| 7 | `01-cross-ping/notes/M1-threatmodel.md` | 13147 | `bec448554308308fbccc823bda7c3272b59445af` | `895c75d64336a1165a15a20c368033cacce43e59f5ead4f3a618bc0bebaaee5e` |
-| 8 | `01-cross-ping/notes/M2-poc-run.log` | 2274 | `618ac41906cce94f2a718b8f61df8a4ced11ce2b` | `fae910db533a5ce56746247a471fff7f85e19e3123f57c519970ef202ef5b20e` |
-| 9 | `01-cross-ping/notes/M2-poc.md` | 3787 | `c371b2f7765308c4cdf444db9eeefc0e92c13b2e` | `64b1d38a6d7a3c7d033c6b139388ff567dde2fd446056c0d9b2bffdf0df38fd8` |
-| 10 | `01-cross-ping/notes/disclosure_log.original-2026-12-03.md` | 9150 | `7e3ba2ba5f2665c932e1afd0c33234368dfab6e0` | `fda78fa250ffe3f75239f3629f48425e9a32db12dc74d64d13ad069305ac65dd` |
-| 11 | `01-cross-ping/notes/upstream-communication-draft.md` | 3145 | `b04a6b6bb2fb1900e9f17f94826d7cbe577132ac` | `a3fc6ad0a78ea39b45b1969065ffceb2eac8bf7489a519233d048458fe75eb8f` |
-| 12 | `01-cross-ping/poc/exploit.js` | 9267 | `c91476faba59db93d3856ee58194a23fb5960bd6` | `d8c7ca74482ceeb1aa478301ba6b05cf2f8679ca052b5efb7b3176bf330c81e2` |
-| 13 | `01-cross-ping/target/ping-receiver.sol` | 382 | `1b5b1afee6562718eb60dc7cc1a90c87c016cd8e` | `ac067edbc65ec7845c083ed1cfda423255b27a710eac030b428b09aecf51a499` |
-
-**交叉印证**：上表第 13 行 `target/ping-receiver.sol` 的 SHA256 `ac067edb…51a499` 与 `findings.md` §7.1 记录的被测源码哈希一致；第 3、5、6–10、12 行的值也与 `README.md` §5 和 `disclosure_log.md` §6 中的记录一致。三处独立记录同源同值，说明作品集内部的哈希声明不是抄来的，而是同一份字节算出三次。
-
----
-
-## 3. 如何独立验证（三条命令，任选其一即可）
-
-### 3.1 验证提交本身
+这份文件不写死提交哈希，原因见 §5 的自引用说明。要拿到锚点，克隆后执行：
 
 ```bash
 git clone https://github.com/wwuyu69/my-audit-portfolio.git
 cd my-audit-portfolio
-git rev-parse HEAD          # 必须等于 1e7c41e0593f86f1ca6d19b4d0271c76724b4683
-git cat-file -p HEAD        # 第二行必须是 tree da8369621c91a95079769b429cd033ac0e68ed48
-git log --oneline           # 应只有一条：1e7c41e Independent security review of 01-cross-ping (I1/I3)
+git log -1 --format='%H %ci' -- 01-cross-ping/notes/PROVENANCE.md
 ```
 
-### 3.2 验证每个文件的内容哈希（SHA256，全平台通用）
+输出的那个提交，就是包含本清单的提交。它同时也是这份证据包的快照点：该提交里的 13 个文件，必须与下表逐项吻合。
+
+其余固定信息：
+
+| 项 | 值 |
+|---|---|
+| 上游被测仓库 | `https://github.com/gear-foundation/vara-eth-cross-ping` |
+| 被测源码所在提交 | `7e6378ba65a3fe17898922fa97d626e9b0eb0a71`（`main`，2025-09-04） |
+| 审查者 | `wuka <wuka@example.com>` |
+| 文件数 | 13（这份清单自身不在其中，属第 14 个） |
+
+---
+
+## 2. 文件清单
+
+| # | 路径 | 字节 | blob SHA1 | SHA256 |
+|---|---|---|---|---|
+| 1 | `01-cross-ping/.gitattributes` | 731 | `a25724274579424212dc596e826d26251f1bb2ad` | `f8683ddd8ece80f29a46c91598c63cac8ebec24015a95c57ed25bf1ed6b1e450` |
+| 2 | `01-cross-ping/.gitignore` | 1690 | `707df2e3c35504607c6a7a89299d4493ed5b722c` | `3ff9f3c5b42343e57dac478e37f5232c81bb7bffbb0d398ef57d93c423e7785a` |
+| 3 | `01-cross-ping/README.md` | 13303 | `7da529f6e6cff6e13ab54d1036780ce504dae1cb` | `8669a6dcfc9d9fb924035110289ea90bdb3b76645456f840572e6e1e942bf2cb` |
+| 4 | `01-cross-ping/disclosure_log.md` | 10431 | `209ca5875db598310bdb52881fcc72be4a0385eb` | `4a38930ea13e36d0329c8d276e9948794f3e8a76d175b650c4adb46f6d5af0cc` |
+| 5 | `01-cross-ping/findings.md` | 16739 | `c2213e1fe11ac8526842d08651bc813d83eba471` | `998f1c4b070af728927fbcedfd44a1d9cd9bac0c1acbc796b2754941617ba70a` |
+| 6 | `01-cross-ping/notes/M0-scope.md` | 10338 | `62c0df9d33a21a5fae0c0099443eb96ca813df48` | `200a97d36692fddcaa29f1b4524f1a1fb13669b91f515e599dac16cf00c52799` |
+| 7 | `01-cross-ping/notes/M1-threatmodel.md` | 13123 | `d1f7cbebed110c3855c42f8d611f58bbc278dd39` | `87680022622ded14df965b02dd4d75a24c124863e72b0038cf7530f97300dcac` |
+| 8 | `01-cross-ping/notes/M2-poc-run.log` | 2274 | `618ac41906cce94f2a718b8f61df8a4ced11ce2b` | `fae910db533a5ce56746247a471fff7f85e19e3123f57c519970ef202ef5b20e` |
+| 9 | `01-cross-ping/notes/M2-poc.md` | 3764 | `ded9b84c17407b1c62705335b35ab27eead37b2b` | `32a3a62016d4a7d301d10a191193bf51336aaec61da9691d750f7bdc0b78a138` |
+| 10 | `01-cross-ping/notes/disclosure_log.original-2026-12-03.md` | 9126 | `ee94efb057b72a0934a6fc609b2cf2445cc53c20` | `f9831529ff7bb22008d5163ae6fbad02745af5f34e8c59b9605ca973407fde63` |
+| 11 | `01-cross-ping/notes/upstream-communication-draft.md` | 2202 | `3c2c39b8fc59e141efc9984ededb4e9fb98077b1` | `f67a7717724f16da0642e8b614b0891fcbaf96049d16556bbe4d6ad88b9a1834` |
+| 12 | `01-cross-ping/poc/exploit.js` | 8894 | `886ccab9ef77d3df5d6e8f8620359282ecad215e` | `93d31d0e6b451a49a0cf3ca14e21cea45e7759be8129425cb9ca08c4f7ac9fc6` |
+| 13 | `01-cross-ping/target/ping-receiver.sol` | 382 | `1b5b1afee6562718eb60dc7cc1a90c87c016cd8e` | `ac067edbc65ec7845c083ed1cfda423255b27a710eac030b428b09aecf51a499` |
+
+第 13 行的 `ac067edb…51a499` 与 `findings.md` §7.1 记录的被测源码哈希是同一个值（`target/` 是上游 commit `7e6378ba` 的逐字节副本）。同一份字节在两处独立算出同一结果，说明这两个数字不是抄的。
+
+---
+
+## 3. 怎么复核
+
+三条命令，任选一条就够。
+
+### 3.1 对提交
 
 ```bash
-git cat-file -p 1e7c41e:01-cross-ping/README.md | sha256sum
-# 期望：084a39b727744a5d6bce777c80e5ee08d81893c150d3f72dd39ba3f91e38bb3e
+git rev-parse HEAD                     # 与 §1 拿到的提交号应一致
+git log --oneline -- 01-cross-ping/notes/PROVENANCE.md
 ```
 
-Git 的 `cat-file` 输出的是**存储的原始字节**（本仓库 `.gitattributes` 为 `* -text`，无换行转换），因此与工作区文件哈希一致。
+### 3.2 对内容哈希
 
-**Windows PowerShell 注意**：不要用 `>` 重定向做这件事——PowerShell 会经过文本解码再编码，字节会被改写（本项目实测：13 个文件全部误报不一致）。必须用 `cmd` 的二进制重定向：
+```bash
+git cat-file -p HEAD:01-cross-ping/README.md | sha256sum
+# 期望 64968c6ba2209cc7d16326724abe037552bf67b14fd6f917383f93557ad66e10
+```
+
+Windows PowerShell 有个坑：不要用 `>` 重定向，「PowerShell」会把字节当文本解码再编码，结果永远对不上（我实测过，13 个文件全被误判为不一致）。要用 `cmd` 的二进制重定向：
 
 ```powershell
-cmd /c "git cat-file -p 1e7c41e:01-cross-ping/README.md > n.bin"
+cmd /c "git cat-file -p HEAD:01-cross-ping/README.md > n.bin"
 (Get-FileHash n.bin -Algorithm SHA256).Hash
 Remove-Item n.bin
 ```
 
-### 3.3 验证 Git 对象 ID（blob SHA1，最强校验）
+### 3.3 对 Git 对象 ID（最强）
 
 ```bash
-git ls-tree -r 1e7c41e
-# 应恰好输出 13 行，其 blob SHA1 与 §2 表格 "blob SHA1" 列逐一相同
+git ls-tree -r HEAD
+# 13 行的 blob SHA1 应与 §2 的 blob 列逐项相同
 ```
 
-blob SHA1 是 Git 自身的寻址依据：只要 13 个 blob ID 全部吻合且 commit 哈希吻合，就证明仓库对象图与本次固化的快照逐位相同——**这比比对文件内容更强，因为它同时排除了"文件相同但树结构被改"的情况**。
+blob ID 是 Git 寻址用的对象标识。13 个都对上，等于整个对象图和这份清单逐位相同，比逐个比内容更彻底：因为它连目录结构一起锁住了。
 
 ---
 
-## 4. 本文件覆盖的边界
+## 4. 这份清单管什么、不管什么
 
-| 覆盖 | 不覆盖 |
+| 管 | 不管 |
 |---|---|
-| 13 个文件在提交 `1e7c41e` 中的字节未被篡改 | 审查结论本身是否正确（那需要读 `findings.md` 与 `notes/`，并自行复跑 `poc/`） |
-| 仓库对象图（tree / blob）与快照一致 | 该快照之后是否有新提交（见 §5，本文件自身的引入即产生新提交） |
-| 快照与上游 commit `7e6378ba…` 的关系（`target/` 为逐字节副本） | 上游仓库本身的完整性（那属上游的信任域） |
+| 13 个文件的字节没被改过 | 审查结论是否正确（那要读 `findings.md` 和 `notes/`，再自己跑一次 `poc/`） |
+| 目录结构（tree）与清单一致 | 这份清单之后的提交（见 §5） |
+| `target/` 与上游 `7e6378ba` 的对应关系 | 上游仓库本身的完整性 |
 
-本文件是**完整性工具**，不是安全担保。它不改变 `findings.md` 中的任何评级或结论。
-
----
-
-## 5. 关于本文件自身（自引用说明）
-
-- `PROVENANCE.md` **不在** `1e7c41e` 的 13 个文件之中；它是在该提交之后新增的，因此会形成第二次提交。
-- 它**无法在正文里写下自己的 SHA256**（写入动作会改变自身内容，属逻辑上的自引用矛盾）。这是设计取舍，不是遗漏。
-- 若需验证本文件，请在克隆后执行：
-
-```bash
-git log --oneline                                   # 找到包含 PROVENANCE.md 的提交（应为 1e7c41e 之后的 HEAD）
-git cat-file -p HEAD:01-cross-ping/notes/PROVENANCE.md | sha256sum
-```
-
-  并把结果与该提交在 GitHub 上的显示内容自行比对。原则上：**任何在正文中声称"自己的哈希是 X"的文档都不可信**，本文件也不例外——它对自身的完整性只提供方法，不提供数值。
+它是个完整性工具，不是安全担保，也不改变 `findings.md` 里的任何评级。
 
 ---
 
-## 6. 修订策略
+## 5. 为什么不写提交哈希
 
-本文件一经推送即视为**冻结**。若未来需要更新（例如新增第二个审查项目、或快照因修复而变更），应**新增**一个 `PROVENANCE-<commit>.md`，而不是修改本文件——因为修改会使 §1 的提交号与本文件自身内容脱节，钢印即失效。
+写进去就会自相矛盾：文件内容变了，包含它的提交哈希也跟着变；改完之后新哈希又变了，永远追不上。
+
+所以这份清单只锁内容（blob + 内容哈希），提交号交给 git 自己记录，用 `git log -1 --format=%H -- 01-cross-ping/notes/PROVENANCE.md` 定位。结论一样硬：能算出同样的 blob ID，就说明你手里这份和审查时那份是同一堆字节。
+
+如果确实需要把提交号印在纸上，标准做法是另做一次提交，把旧提交号写进新文件（tag 或 `PROVENANCE-<hash>.md`）。需要的话我再补一份。
+
+---
+
+## 6. 冻结规则
+
+这份文件推送之后就不再改。要更新（新增项目、或快照因修复而变），请**新增** `PROVENANCE-<commit>.md`，别改这一份。改了的话，§2 的清单和 §1 的锚点就对不上，钢印自己先失效。

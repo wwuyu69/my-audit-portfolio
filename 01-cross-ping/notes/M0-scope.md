@@ -1,8 +1,8 @@
-# M0 — 授权边界与范围收敛
+﻿# M0 — 授权边界与范围收敛
 
 - 项目：`01-cross-ping`（Vara ↔ Ethereum Cross-Chain Ping）
 - 审查类型：公开代码独立安全审查（Independent Security Review），**非客户委托审计**
-- 本地路径：`D:\2024\2026ym\DSH\sj\01-cross-ping`
+- 本地路径：`01-cross-ping/`
 - 上游来源：`https://github.com/gear-foundation/vara-eth-cross-ping`（`.git/config` → `remote.origin.url`），默认分支 `main`
 - 快照状态：工作副本无 `node_modules` / `target` / `dist` / `artifacts`，判定为未构建的原始克隆；`git` CLI 在本机不可用，`git status` 未能执行，快照一致性以文件树 + 逐文件哈希代替
 - 记录时间：2026-12-03
@@ -22,7 +22,7 @@
 
 **边界结论（硬约束，贯穿 M0–M3）**
 
-1. 无漏洞披露政策 ⇒ 本项目**仅限本地静态学习型审查**，不进入协调披露流程。
+1. 无漏洞披露政策，因此本项目**仅限本地静态学习型审查**，不进入协调披露流程。
 2. 不得对任何已部署实例发起主动测试（README 指向的 Holesky/Hoodi 部署、示例地址 `0x60430248…`/`0x602Da93e…`、`reth-rpc.gear-tech.io`、`testnet.vara.network` 全部视为**只读参考**，不发交易、不扫端口、不做 fuzz）。
 3. 产出物只留在本地证据包中；不公开披露、不提交 PR、不联系维护者、不上报漏洞平台。
 4. 因此本次审查的产出定位是：**可验证的代码级证据 + 明确标注的前提假设**，而非"已确认可利用漏洞"。
@@ -79,7 +79,7 @@
         ▼                                                                  ▼
   (源端语义)                                          [PingReceiver.handleMessage] ── emit PongEmitted
         ▲                                                                  ▲
-        └──────────── 桥协议本体：pallet + MessageQueue/RelayerProxy 合约 + proof 校验 —— 不在本仓库
+        └──────────── 桥协议本体：pallet + MessageQueue/RelayerProxy 合约 + proof 校验，不在本仓库
 ```
 
 ---
@@ -88,14 +88,14 @@
 
 ### 3.1 深度审查（In-Scope, Deep）— 逐行 + 可达性论证
 
-1. `ping-receiver/contracts/ping-receiver.sol` —— 100% 覆盖：接口签名与桥官方接口的一致性、`handleMessage` 的可达调用者集合、`source` 语义与 `PongEmitted` 的数据完整性、`payload` 丢弃带来的语义缺口、事件与"已处理"状态的缺失。
-2. `relayer/src/vara.ts` + `main.ts` + `types.ts` —— 关联状态机的不变式：hash↔nonce 绑定是否唯一、双表竞态与内存生命周期、乱序/重放/漏配时是否会驱动错误投递参数、`PingSent.nonce` 为 `Option` 时的 `None` 分支（`BigInt(data.nonce)`）。
-3. `relayer/src/config.ts` + `ethereum.ts` —— 配置契约与密钥处理：环境变量缺失时的失败模式（`as string` 断言、无校验）、内联 IDL 与实际链上 ABI 的一致性、私钥落盘/日志泄漏面。
-4. `ping-receiver/hardhat.config.js` + `scripts/deploy.js` —— 部署面：无参部署、网络与私钥兜底逻辑、部署后可变性（无 owner 意味着无需权限假设，需明确记录）。
+1. `ping-receiver/contracts/ping-receiver.sol`，100% 覆盖：接口签名与桥官方接口的一致性、`handleMessage` 的可达调用者集合、`source` 语义与 `PongEmitted` 的数据完整性、`payload` 丢弃带来的语义缺口、事件与"已处理"状态的缺失。
+2. `relayer/src/vara.ts` + `main.ts` + `types.ts`，关联状态机的不变式：hash↔nonce 绑定是否唯一、双表竞态与内存生命周期、乱序/重放/漏配时是否会驱动错误投递参数、`PingSent.nonce` 为 `Option` 时的 `None` 分支（`BigInt(data.nonce)`）。
+3. `relayer/src/config.ts` + `ethereum.ts`，配置契约与密钥处理：环境变量缺失时的失败模式（`as string` 断言、无校验）、内联 IDL 与实际链上 ABI 的一致性、私钥落盘/日志泄漏面。
+4. `ping-receiver/hardhat.config.js` + `scripts/deploy.js`，部署面：无参部署、网络与私钥兜底逻辑、部署后可变性（无 owner 意味着无需权限假设，需明确记录）。
 
 ### 3.2 只读参考（In-Scope, Read-Only）— 不作为缺陷判定对象
 
-- `cross-ping/app/src/lib.rs`：**仅用于确定跨链语义规范**——payload 的 32 字节含义、`nonce` 类型、事件字段顺序。不对 Rust 侧提缺陷。
+- `cross-ping/app/src/lib.rs`：**仅用于确定跨链语义规范**，payload 的 32 字节含义、`nonce` 类型、事件字段顺序。不对 Rust 侧提缺陷。
 - `cross-ping/tests/gtest.rs`、`client/`、`src/lib.rs`、`build.rs`、`Cargo.*`：仅作构建/测试能力评估。
 
 ### 3.3 明确排除（Out-of-Scope）
@@ -106,7 +106,7 @@
 | 桥协议本体：`gearEthBridge` pallet、builtin bridge actor、`MessageQueue` 代理合约、`RelayerProxy` 合约、Merkle proof 生成与校验 | 不在本仓库、无源码可读；其正确性是**外部信任假设**，只能作为前提声明 |
 | 第三方库：`@gear-js/bridge`、`@gear-js/api`、`@polkadot/api`、`sails-js`、`sails-js-parser`、`viem`、`hardhat`、`ethers`、`dotenv` | 供应链与库内部缺陷不在本项目交付面内；仅评估**调用方式**是否安全（如参数是否被正确约束） |
 | 网络/共识/RPC 提供方：`testnet.vara.network`、`reth-rpc.gear-tech.io`、Hoodi/Holesky 测试网 | 基础设施，非代码 |
-| 任何已部署实例的主动测试、链上交互、gas/DoS 实测 | 无披露政策 ⇒ 仅本地静态审查（见 §1） |
+| 任何已部署实例的主动测试、链上交互、gas/DoS 实测 | 无披露政策，因此仅本地静态审查（见 §1） |
 | 密钥管理运营面（私钥托管、HSM、轮换流程） | 代码中只有 `process.env.PRIVATE_KEY`，无运营上下文可审 |
 
 ### 3.4 证据与复现规则（M0 即生效）
@@ -120,4 +120,4 @@
 
 - 威胁模型：对手能力假设（能否直接调 `handleMessage`、能否伪造 `PingSent`、能否操纵 relayer 内存状态、能否重放已投递消息）。
 - 不变式候选：I1 消息来源真实性；I2 `source` ↔ 源端 `program_id` 绑定；I3 单次投递/幂等；I4 `nonce` ↔ `blockNumber` 关联正确性；I5 事件可观测性足以重建状态；I6 配置/密钥缺失时的失败是安全失败（fail-closed）。
-- 需与桥官方接口文档对照的一处契约差异（登记项，非结论）：合约实现的是自定义 `IMessageHandler`，而 `ping-receiver/README.md:9` 表述为"standard IMessageQueueReceiver interface"——签名一致性属 M1 首要核对对象。
+- 需与桥官方接口文档对照的一处契约差异（登记项，非结论）：合约实现的是自定义 `IMessageHandler`，而 `ping-receiver/README.md:9` 表述为"standard IMessageQueueReceiver interface"，签名一致性属 M1 首要核对对象。
