@@ -1,0 +1,93 @@
+# ============================================================
+# .gitignore — my-audit-portfolio/01-cross-ping
+# 作用域：本目录（审查作品集），非被测项目 01-cross-ping 的仓库配置
+# 原则：只允许"证据件"入库；一切运行时产物、环境文件、编辑器状态除外
+# ============================================================
+
+# ---- 证据件必须保留（显式声明，防止被下方通配规则误伤）----
+# README.md
+# findings.md
+# disclosure_log.md
+# notes/*.md
+# notes/M2-poc-run.log     ← 是证据，不是噪声，勿加 *.log 规则
+# poc/exploit.js
+# target/ping-receiver.sol
+
+# ---- 密钥与环境变量（绝对不入库）----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+secrets/
+*.secret
+
+# ---- 运行时产物（若有人在本目录直接跑 PoC 会产生）----
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+dist/
+build/
+out/
+artifacts/
+cache/
+typechain-types/
+coverage/
+coverage.json
+.hardhat/
+solidity-files-cache.json
+*.tsbuildinfo
+
+# ---- 依赖/构建噪声日志（注意：不匹配 notes/M2-poc-run.log）----
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ---- 编辑器与 IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.sublime-workspace
+
+# ---- 操作系统 ----
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ---- 临时与备份 ----
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+~$*
+*.crdownload
+*.part
+
+# ---- 打包分发物（作品集本身不应递归包含压缩包）----
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# ---- 其他工具的本地状态 ----
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+__pycache__/
+*.pyc
