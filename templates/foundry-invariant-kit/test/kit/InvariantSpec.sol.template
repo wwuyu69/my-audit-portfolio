@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.20;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 复制本文件为  test/I<n>_<topic>.t.sol  并把 <PLACEHOLDER> 全部替换掉。
+// 命名必须保持 `_holds` / `_poc` 前缀，否则 --match-test 的双轨运行会漏掉。
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { InvariantKitBase } from "./kit/InvariantKitBase.sol";
+// import { IERC20 } from "@openzeppelin/contracts/interfaces/IERC20.sol";
+// import { <SUT> } from "../src/<SUT>.sol";
+// import { <TOKEN> } from "../src/<TOKEN>.sol";
+
+contract I<n>TopicSpec is InvariantKitBase {
+    // 业务事件签名：没有 indexed 参数时 topics 只有签名本身
+    // bytes32 internal constant DEPOSIT_SIG = keccak256("Deposit(address,address,uint256)");
+
+    // ---------------------------------------------------------------
+    // 1) 部署：必须同时设定 sut 与 asset（基类的 _fund/_assertCollateral 依赖它们）
+    // ---------------------------------------------------------------
+    function _deploySystem() internal override {
+        vm.startPrank(deployer);
+
+        // asset = address(new <TOKEN>());
+        // sut = address(new <SUT>(IERC20(asset)));
+        // <SUT>(sut).setSigner(operator.addr, true);
+        // _transferInitialBalances();
+
+        vm.stopPrank();
+    }
+
+    // ---------------------------------------------------------------
+    // 2) 正向断言：把不变式写成"应当成立"
+    //    预期结果：RED。红色即为证伪证据，失败信息会自动指出缺口金额。
+    // ---------------------------------------------------------------
+    function test_I<n>_holds_<invariantName>() public {
+        // _doLegitAction(alice, 10e18);
+
+        // 可选：叠加一条违反路径，让缺口显式出现
+        // vm.prank(attacker);
+        // <SUT>(sut).<entrypoint>(...);
+        // _credit(10e18);
+
+        _assertCollateralCoversCredit("I<n>: collateral must cover outstanding credit");
+    }
+
+    // ---------------------------------------------------------------
+    // 3) 证伪复现：固定输入、固定调用序列，断言违反态成立
+    //    预期结果：GREEN。
+    // ---------------------------------------------------------------
+    function test_I<n>_poc_<attackName>() public {
+        // 记录攻击前状态
+        // uint256 before = _balanceOf(sut);
+
+        // vm.recordLogs();
+        // vm.prank(attacker);
+        // <SUT>(sut).<entrypoint>(<malicious args>);
+        // Vm.Log[] memory logs = _logsByTopic0(vm.getRecordedLogs(), DEPOSIT_SIG);
+
+        // 断言：事件已发出、资金未动、授信凭空增加
+        // assertEq(logs.length, 1, "event emitted");
+        // assertEq(_balanceOf(sut), before, "collateral unchanged");
+        // _credit(<phantom amount>);
+        // assertGt(ghostOutstanding(), _balanceOf(sut), "credit > collateral");
+    }
+
+    // ---------------------------------------------------------------
+    // 4) 修复验证：对 src_fixed 的同一入口断言"被拦截"
+    // ---------------------------------------------------------------
+    // function test_I<n>_fixed_attackIsBlocked() public {
+    //     _mustRevertWith(
+    //         fixedSut,
+    //         abi.encodeWithSignature("<entrypoint>(...)", <args>),
+    //         <SUT>.<Error>.selector,
+    //         "attack must be blocked"
+    //     );
+    // }
+}
