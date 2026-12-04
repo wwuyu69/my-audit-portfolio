@@ -1,0 +1,48 @@
+# ============================================================
+# A. 短消息（单行，可直接用于 squash / 小型提交）
+# ============================================================
+docs(audit): add M3 remediation report with dual-track evidence
+
+# ============================================================
+# B. 长消息（多段，含正文与脚注；可直接用于常规提交）
+# ============================================================
+docs(audit): deliver M3 remediation report, fixed sources and dual-track evidence
+
+Security review of commit 0fa34a2 completed. Six defects identified, fixed in
+src_fixed/ and verified against four parallel test suites. Files under src/ are
+untouched; the original layout remains the audit baseline.
+
+Fixes
+- settlement crediting now requires net inflow recorded after the fill was
+  executed, and the reported fee can no longer exceed the principal. Historical
+  surplus and donations can no longer be credited as settlement income.
+- queue entries carry an immutable deadline. A head request that is still
+  unaffordable past its deadline forfeits priority, emits a dedicated event and
+  is settled on a second pass, so a single entry can no longer freeze the queue
+  indefinitely.
+- totalAssets() now excludes both the protocol fee and the bad-debt reserve.
+  Net asset value therefore equals withdrawable liquidity plus committed
+  liquidity, removing the wedge that made the last exiting holder absorb the
+  entire reserve.
+- the permissionless expiry path now respects the global pause flag, while
+  operator unwinds are no longer blocked by the reserve pause flag.
+- redemption requests are split into requestRedeemTo and requestRedeemFor.
+  Third-party calls pin the receiver to the share owner; the legacy signature
+  is kept as a compatibility layer and rejects redirection.
+- maxRedeem rounds up, so redeeming the full share balance no longer reverts on
+  a one-wei rounding gap.
+
+Evidence
+- 79 cases across four suites: 17 baseline reproductions, 16 baseline property
+  assertions of which 9 fail by design, 16 post-fix reproductions of which 11
+  are blocked, 30 post-fix property assertions all passing.
+- post-fix reproductions and the mirrored property assertions differ from their
+  originals by the import path only, so the evidence is not self-referential.
+
+Docs
+- M0 scope, threat model and task card.
+- merged findings with severity calibration and falsified assumptions.
+- change proposal and remediation report for the queue and valuation work.
+- final report and deliverables manifest.
+
+Refs: 0fa34a2
