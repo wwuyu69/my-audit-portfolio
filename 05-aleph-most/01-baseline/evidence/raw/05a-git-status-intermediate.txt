@@ -1,0 +1,6 @@
+﻿## master...origin/master
+?? 00-m0/evidence/raw/00-capture-meta.txt
+?? 00-m0/evidence/raw/01-git-remote.txt
+?? 00-m0/evidence/raw/02-git-head.txt
+?? 00-m0/evidence/raw/03-git-branch.txt
+?? 00-m0/evidence/raw/04-git-head-commit.txt

@@ -1,0 +1,207 @@
+require("@nomicfoundation/hardhat-toolbox");
+require("@openzeppelin/hardhat-upgrades");
+require("@nomicfoundation/hardhat-chai-matchers");
+require("@nomiclabs/hardhat-truffle5");
+require("@nomicfoundation/hardhat-verify");
+
+// The default account generated from this mnemonic is Ee88da44b4901d7F86970c52dC5139Af80C83edD.
+// This account is pre-seeded with money locally and on bridgenet.
+const DEV_MNEMONIC =
+  "<REDACTED_DEV_MNEMONIC>";
+
+const ETHERSCAN_API_KEY = process.env.ETHERSCAN_API_KEY;
+const SEPOLIA_MNEMONIC = process.env.SEPOLIA_MNEMONIC;
+const SEPOLIA_PRIVATE_KEY = process.env.SEPOLIA_PRIVATE_KEY;
+const SEPOLIA_ACCOUNT_NUMBER = process.env.SEPOLIA_ACCOUNT_NUMBER;
+const SEPOLIA_WETH = process.env.SEPOLIA_WETH;
+const SEPOLIA_TOKEN_CONFIG_PATH = process.env.SEPOLIA_TOKEN_CONFIG_PATH;
+const SEPOLIA_URL = process.env.SEPOLIA_URL;
+const SEPOLIA_THRESHOLD = process.env.SEPOLIA_THRESHOLD;
+const ETHEREUM_PRIVATE_KEY = process.env.ETHEREUM_PRIVATE_KEY;
+const ETHEREUM_GUARDIAN_ADDRESS = process.env.ETHEREUM_GUARDIAN_ADDRESS;
+const EVM_TESTNET_KEY = process.env.EVM_TESTNET_KEY;
+const EVM_TESTNET_ACCOUNT_NUMBER = process.env.EVM_TESTNET_ACCOUNT_NUMBER;
+const EVM_MAINNET_KEY = process.env.EVM_MAINNET_KEY;
+const EVM_MAINNET_ACCOUNT_NUMBER = process.env.EVM_MAINNET_ACCOUNT_NUMBER;
+
+var config = {
+  defaultNetwork: "hardhat",
+  etherscan: {
+    apiKey: ETHERSCAN_API_KEY,
+  },
+
+  sourcify: {
+    enabled: true,
+  },
+
+  networks: {
+    hardhat: {},
+
+    development: {
+      url: "http://127.0.0.1:8545",
+      accounts: {
+        mnemonic: DEV_MNEMONIC,
+      },
+      gas: 25e6, // Gas limit
+      gasPrice: 20e9,
+      dev: true, // whether to deploys wrapped tokens or not
+      deploymentConfig: {
+        guardianIds: [
+          "<REDACTED_EVM_ADDR_1>",
+          "<REDACTED_EVM_ADDR_2>",
+          "<REDACTED_EVM_ADDR_3>",
+        ],
+        threshold: 2,
+        governanceIds: [
+          "<REDACTED_EVM_ADDR_1>",
+          "<REDACTED_EVM_ADDR_2>",
+          "<REDACTED_EVM_ADDR_3>",
+        ],
+        governanceThreshold: 2,
+        tokenConfigPath: "../cfg/tokens_dev.json",
+      },
+    },
+  },
+  solidity: {
+    compilers: [
+      {
+        version: "0.8.20",
+        settings: {
+          optimizer: {
+            enabled: true,
+            runs: 200,
+          },
+        },
+      },
+      {
+        version: "0.4.18",
+        settings: {
+          optimizer: {
+            enabled: true,
+            runs: 200,
+          },
+        },
+      },
+    ],
+  },
+  paths: {
+    sources: "./contracts",
+    tests: "./test",
+    cache: "./cache",
+    artifacts: "./artifacts",
+  },
+  mocha: {
+    timeout: 40_000,
+  },
+};
+
+if (SEPOLIA_MNEMONIC || SEPOLIA_PRIVATE_KEY) {
+  config.networks.sepolia = {
+    url:
+      typeof SEPOLIA_URL == "undefined" || SEPOLIA_URL == ""
+        ? "https://ethereum-sepolia-rpc.publicnode.com"
+        : SEPOLIA_URL,
+    accounts: SEPOLIA_MNEMONIC
+      ? {
+          mnemonic: SEPOLIA_MNEMONIC,
+        }
+      : [SEPOLIA_PRIVATE_KEY],
+    gasPrice: 10e9, // 10 Gwei; it's set to have an upper bound for contract deployment costs
+    timeout: 20000, // 20s; if gas prices are higher than 20 Gwei, any tx would likely
+    // become stuck in the mempool, hence we need a timeout for a deployment script to finish
+    deploymentConfig: {
+      guardianIds: [
+        // 占位补丁：上线前替换为真实守护者地址
+        "GUARDIAN_ADDR_1",
+        "GUARDIAN_ADDR_2",
+        "GUARDIAN_ADDR_3",
+      ],
+      threshold: 2,
+      weth:
+        typeof SEPOLIA_WETH == "undefined" || SEPOLIA_WETH == ""
+          ? "<REDACTED_EVM_ADDR_4>"
+          : SEPOLIA_WETH,
+      tokenConfigPath:
+        typeof SEPOLIA_TOKEN_CONFIG_PATH == "undefined" ||
+        SEPOLIA_TOKEN_CONFIG_PATH == ""
+          ? "../cfg/tokens_testnet.json"
+          : SEPOLIA_TOKEN_CONFIG_PATH,
+      dev: false,
+    },
+  };
+}
+
+if (EVM_TESTNET_KEY) {
+  config.networks.evm_testnet = {
+    url: "https://rpc.alephzero-testnet.gelato.digital",
+    accounts: [EVM_TESTNET_KEY],
+    deploymentConfig: {
+      dev: false,
+      guardianIds: [
+        // 占位补丁：上线前替换为真实守护者地址
+        "GUARDIAN_ADDR_1",
+        "GUARDIAN_ADDR_2",
+        "GUARDIAN_ADDR_3",
+      ],
+      threshold: 2,
+      bazero_decimals: 12,
+      bazero_token_mint: 10_000,
+      pool_config: {
+        amplification_coefficient: 2000,
+        admin_fee: 0,
+        fee: 0,
+        initial_token_supply: 10_000,
+        initial_native_supply: 10_000,
+      },
+      wazero_l1_address: "<REDACTED_WAZERO_L1_1>",
+    },
+  };
+}
+
+if (EVM_MAINNET_KEY) {
+  config.networks.evm_mainnet = {
+    url: "https://rpc.alephzero.raas.gelato.cloud",
+    accounts: [EVM_MAINNET_KEY],
+    deploymentConfig: {
+      dev: false,
+      guardianIds: [
+        // 占位补丁：上线前替换为真实守护者地址
+        "GUARDIAN_ADDR_1",
+        "GUARDIAN_ADDR_2",
+        "GUARDIAN_ADDR_3",
+      ],
+      threshold: 2,
+      bazero_decimals: 12,
+      bazero_token_mint: 100_000,
+      pool_config: {
+        amplification_coefficient: 2000,
+        admin_fee: 0,
+        fee: 0,
+        initial_token_supply: 100_000,
+        initial_native_supply: 100_000,
+      },
+      wazero_l1_address: "<REDACTED_WAZERO_L1_2>",
+    },
+  };
+}
+
+if (ETHEREUM_PRIVATE_KEY) {
+  config.networks.mainnet = {
+    url: "https://ethereum-rpc.publicnode.com",
+    accounts: [ETHEREUM_PRIVATE_KEY],
+    deploymentConfig: {
+      dev: false,
+      guardianIds: [
+        // 占位补丁：上线前替换为真实守护者地址
+        "GUARDIAN_ADDR_1",
+        "GUARDIAN_ADDR_2",
+        "GUARDIAN_ADDR_3",
+      ],
+      threshold: 2,
+      weth: "<REDACTED_EVM_ADDR_5>",
+      tokenConfigPath: "../cfg/tokens_mainnet.json",
+    },
+  };
+}
+
+module.exports = config;

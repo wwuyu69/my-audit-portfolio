@@ -1,0 +1,140 @@
+﻿diff --git a/eth/hardhat.config.js b/src_fixed/config/eth/hardhat.config.js
+index eb25f88..5f074f1 100644
+--- a/eth/hardhat.config.js
++++ b/src_fixed/config/eth/hardhat.config.js
+@@ -111,15 +111,12 @@ if (SEPOLIA_MNEMONIC || SEPOLIA_PRIVATE_KEY) {
+     // become stuck in the mempool, hence we need a timeout for a deployment script to finish
+     deploymentConfig: {
+       guardianIds: [
+-        typeof SEPOLIA_ACCOUNT_NUMBER == "undefined" ||
+-        SEPOLIA_ACCOUNT_NUMBER == ""
+-          ? "0xc4E0B92Df2DE77C077D060e49ec63DC196980716"
+-          : SEPOLIA_ACCOUNT_NUMBER,
++        // 占位补丁：上线前替换为真实守护者地址
++        "GUARDIAN_ADDR_1",
++        "GUARDIAN_ADDR_2",
++        "GUARDIAN_ADDR_3",
+       ],
+-      threshold:
+-        typeof SEPOLIA_THRESHOLD == "undefined" || SEPOLIA_THRESHOLD == ""
+-          ? 1
+-          : parseInt(SEPOLIA_THRESHOLD, 10),
++      threshold: 2,
+       weth:
+         typeof SEPOLIA_WETH == "undefined" || SEPOLIA_WETH == ""
+           ? "0xd91aE8FD2Be53F74876a9cc4aFb416645A0c8420"
+@@ -141,12 +138,12 @@ if (EVM_TESTNET_KEY) {
+     deploymentConfig: {
+       dev: false,
+       guardianIds: [
+-        typeof EVM_TESTNET_ACCOUNT_NUMBER == "undefined" ||
+-        EVM_TESTNET_ACCOUNT_NUMBER == ""
+-          ? "0x5027E6E6548b2eb986D4CC440C2a0dBB05D88946"
+-          : EVM_TESTNET_ACCOUNT_NUMBER,
++        // 占位补丁：上线前替换为真实守护者地址
++        "GUARDIAN_ADDR_1",
++        "GUARDIAN_ADDR_2",
++        "GUARDIAN_ADDR_3",
+       ],
+-      threshold: 1,
++      threshold: 2,
+       bazero_decimals: 12,
+       bazero_token_mint: 10_000,
+       pool_config: {
+@@ -168,12 +165,12 @@ if (EVM_MAINNET_KEY) {
+     deploymentConfig: {
+       dev: false,
+       guardianIds: [
+-        typeof EVM_MAINNET_ACCOUNT_NUMBER == "undefined" ||
+-        EVM_MAINNET_ACCOUNT_NUMBER == ""
+-          ? "0x66325D6a4C234b3927f9a9CA7Be510469c81e135"
+-          : EVM_MAINNET_ACCOUNT_NUMBER,
++        // 占位补丁：上线前替换为真实守护者地址
++        "GUARDIAN_ADDR_1",
++        "GUARDIAN_ADDR_2",
++        "GUARDIAN_ADDR_3",
+       ],
+-      threshold: 1,
++      threshold: 2,
+       bazero_decimals: 12,
+       bazero_token_mint: 100_000,
+       pool_config: {
+@@ -194,8 +191,13 @@ if (ETHEREUM_PRIVATE_KEY) {
+     accounts: [ETHEREUM_PRIVATE_KEY],
+     deploymentConfig: {
+       dev: false,
+-      guardianIds: ["0xD9fc6a92a9E4b9994B5F0A2Ca0d92bF4Fd80DF50"],
+-      threshold: 1,
++      guardianIds: [
++        // 占位补丁：上线前替换为真实守护者地址
++        "GUARDIAN_ADDR_1",
++        "GUARDIAN_ADDR_2",
++        "GUARDIAN_ADDR_3",
++      ],
++      threshold: 2,
+       weth: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+       tokenConfigPath: "../cfg/tokens_mainnet.json",
+     },
+diff --git a/azero/env/mainnet.json b/src_fixed/config/azero/env/mainnet.json
+index 853a505..29118eb 100644
+--- a/azero/env/mainnet.json
++++ b/src_fixed/config/azero/env/mainnet.json
+@@ -1,10 +1,13 @@
+ {
++  "_note": "占位补丁：上线前必须替换为真实中继账户；阈值 2 要求至少两个独立中继同时在线",
+   "ws_node": "wss://ws.azero.dev",
+   "relayers": [
+-    "<deployer account id>"
++    "RELAYER_ACCOUNT_1",
++    "RELAYER_ACCOUNT_2",
++    "RELAYER_ACCOUNT_3"
+   ],
+-  "deployer_seed": "<deployer seed>",
+-  "signature_threshold": 1,
++  "deployer_seed": "<REDACTED>",
++  "signature_threshold": 2,
+   "pocket_money": 1000000000000,
+   "min_gas_price": 60000000,
+   "max_gas_price": 450000000,
+diff --git a/azero/env/testnet.json b/src_fixed/config/azero/env/testnet.json
+index c4bb6f5..d1b2dc2 100644
+--- a/azero/env/testnet.json
++++ b/src_fixed/config/azero/env/testnet.json
+@@ -1,10 +1,13 @@
+ {
++  "_note": "占位补丁：上线前必须替换为真实中继账户；阈值 2 要求至少两个独立中继同时在线",
+   "ws_node": "wss://ws.test.azero.dev",
+   "relayers": [
+-    "<deployer account id>"
++    "RELAYER_ACCOUNT_1",
++    "RELAYER_ACCOUNT_2",
++    "RELAYER_ACCOUNT_3"
+   ],
+-  "deployer_seed": "<deployer seed>",
+-  "signature_threshold": 1,
++  "deployer_seed": "<REDACTED>",
++  "signature_threshold": 2,
+   "pocket_money": 1000000000000,
+   "min_gas_price": 60000000,
+   "max_gas_price": 450000000,
+diff --git a/azero/env/l2_mainnet.json b/src_fixed/config/azero/env/l2_mainnet.json
+index b892729..9900ce5 100644
+--- a/azero/env/l2_mainnet.json
++++ b/src_fixed/config/azero/env/l2_mainnet.json
+@@ -1,10 +1,13 @@
+ {
++  "_note": "占位补丁：上线前必须替换为真实中继账户；阈值 2 要求至少两个独立中继同时在线",
+   "ws_node": "wss://ws.azero.dev",
+   "relayers": [
+-    "<AZERO deployer address>"
++    "RELAYER_ACCOUNT_1",
++    "RELAYER_ACCOUNT_2",
++    "RELAYER_ACCOUNT_3"
+   ],
+-  "deployer_seed": "<AZERO deployer seed>",
+-  "signature_threshold": 1,
++  "deployer_seed": "<REDACTED>",
++  "signature_threshold": 2,
+   "dev": false,
+   "azero_deposit": 100000,
+   "token_config_path": "/../../cfg/l2_tokens_mainnet.json"

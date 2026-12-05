@@ -1,0 +1,16 @@
+﻿AUDIT TOOLCHAIN VERIFICATION (M1 environment prep)
+checked_at   : 2026-12-05T14:31:02+08:00
+rustc        : rustc 1.79.0-nightly (aed2187d5 2024-04-27)
+cargo        : cargo 1.79.0-nightly (b60a15551 2024-04-26)
+rustup       : 1.29.3 (toolchain manager)
+toolchains   : nightly-2024-04-28-x86_64-pc-windows-msvc (active, default)
+targets      : wasm32-unknown-unknown, x86_64-pc-windows-gnu, x86_64-pc-windows-msvc
+node         : v20.6.0
+npm          : 9.8.1
+CARGO_HOME   : D:\2024\2026ym\DSH\sj\05-aleph-most\_audit_tmp\toolchain\cargo
+RUSTUP_HOME  : D:\2024\2026ym\DSH\sj\05-aleph-most\_audit_tmp\toolchain\rustup
+TMP          : D:\2024\2026ym\DSH\sj\05-aleph-most\_audit_tmp\tmp
+wasm_probe   : PASS - rustc --target wasm32-unknown-unknown produced 241-byte cdylib
+host_probe   : FAIL - no MSVC link.exe (VS Build Tools absent); GNU target installed but mingw-w64 not yet provisioned
+host_impact  : ink! contract builds (wasm) unaffected; relayer cargo test needs GNU/winlibs toolchain before M2 host tests
+evidence     : logs under _audit_tmp\env-setup*.log

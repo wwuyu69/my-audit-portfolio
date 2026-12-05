@@ -1,0 +1,19 @@
+{
+  "_note": "占位补丁：上线前必须替换为真实中继账户；阈值 2 要求至少两个独立中继同时在线",
+  "ws_node": "wss://ws.azero.dev",
+  "relayers": [
+    "RELAYER_ACCOUNT_1",
+    "RELAYER_ACCOUNT_2",
+    "RELAYER_ACCOUNT_3"
+  ],
+  "deployer_seed": "<REDACTED>",
+  "signature_threshold": 2,
+  "pocket_money": 1000000000000,
+  "min_gas_price": 60000000,
+  "max_gas_price": 450000000,
+  "default_gas_price": 180000000,
+  "relay_gas_usage": 450000,
+  "eth_transfer_gas_usage": 60000,
+  "dev": false,
+  "token_config_path": "/../../cfg/tokens_mainnet.json"
+}

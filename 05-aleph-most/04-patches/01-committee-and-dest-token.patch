@@ -1,0 +1,120 @@
+﻿diff --git a/eth/contracts/AbstractMost.sol b/src_fixed/eth/contracts/AbstractMost.sol
+index acabc7d..fd74376 100644
+--- a/eth/contracts/AbstractMost.sol
++++ b/src_fixed/eth/contracts/AbstractMost.sol
+@@ -40,6 +40,9 @@ abstract contract AbstractMost is
+ 
+     address public wrappedAzeroAddress;
+ 
++    /// @dev 入站目标代币白名单：只允许桥自身可控铸币权的 wrapped 代币，或已登记的本地代币
++    mapping(address => bool) public supportedDestTokens;
++
+     struct Request {
+         uint256 signatureCount;
+         mapping(address => bool) signatures;
+@@ -68,6 +71,8 @@ abstract contract AbstractMost is
+ 
+     event CommitteeUpdated(uint256 newCommitteeId);
+ 
++    event PairRemoved(bytes32 indexed from);
++
+     modifier _onlyCommitteeMember(uint256 _committeeId) {
+         if (!isInCommittee(_committeeId, msg.sender)) revert NotInCommittee();
+         _;
+@@ -86,6 +91,8 @@ abstract contract AbstractMost is
+     error ZeroAddress();
+     error AzeroAddressNotSet();
+     error LimitExceeded();
++    error CommitteeNotCurrent();
++    error UnsupportedDestToken();
+ 
+     function __AbstractMost_init(
+         address[] calldata _committee,
+@@ -257,6 +264,9 @@ abstract contract AbstractMost is
+         address _destTokenAddress = bytes32ToAddress(destTokenAddress);
+         address _destReceiverAddress = bytes32ToAddress(destReceiverAddress);
+ 
++        // 入站代币必须是可识别的目标：原生标记、已登记本地代币，或铸币权在本合约的 wrapped 代币
++        if (!_isSupportedDestToken(_destTokenAddress)) revert UnsupportedDestToken();
++
+         // return the locked tokens
+         // address(0) indicates bridging native ether
+         if (_destTokenAddress == address(0)) {
+@@ -300,6 +310,9 @@ abstract contract AbstractMost is
+         bytes32 destReceiverAddress,
+         uint256 _requestNonce
+     ) external whenNotPaused _onlyCommitteeMember(_committeeId) {
++        // 只允许"当前"委员会推进请求：轮换后历史 committeeId 一律失效
++        if (_committeeId != committeeId) revert CommitteeNotCurrent();
++
+         // Don't revert if the request has already been processed as
+         // such a call can be made during regular guardian operation.
+         if (processedRequests[_requestHash]) {
+@@ -377,6 +390,10 @@ abstract contract AbstractMost is
+         address _wrappedAzeroAddress
+     ) external onlyOwner whenPaused {
+         wrappedAzeroAddress = _wrappedAzeroAddress;
++        // 桥接资产在登记地址时同步进入入站白名单
++        if (_wrappedAzeroAddress != address(0)) {
++            supportedDestTokens[_wrappedAzeroAddress] = true;
++        }
+     }
+ 
+     function addPair(
+@@ -386,6 +403,18 @@ abstract contract AbstractMost is
+     ) external virtual onlyOwner whenPaused {
+         supportedPairs[from] = to;
+         isLocalToken[bytes32ToAddress(from)] = isLocal;
++        if (isLocal) supportedDestTokens[bytes32ToAddress(from)] = true;
++    }
++
++    /// @notice 显式登记/移除一个入站目标代币（wrapped 代币由部署流程登记）
++    function setSupportedDestToken(address token, bool allowed) external onlyOwner {
++        if (token == address(0)) revert ZeroAddress();
++        supportedDestTokens[token] = allowed;
++    }
++
++    function _isSupportedDestToken(address token) internal view returns (bool) {
++        if (token == address(0)) return true; // 原生币标记
++        return isLocalToken[token] || supportedDestTokens[token];
+     }
+ 
+     function setLocalToken(
+@@ -397,6 +426,11 @@ abstract contract AbstractMost is
+ 
+     function removePair(bytes32 from) external onlyOwner whenPaused {
+         delete supportedPairs[from];
++        // 同步清理代币语义，避免"已下架仍可按本地/白名单代币释放"的漂移
++        address token = bytes32ToAddress(from);
++        isLocalToken[token] = false;
++        supportedDestTokens[token] = false;
++        emit PairRemoved(from);
+     }
+ 
+     function hasSignedRequest(
+diff --git a/eth/contracts/MostL2.sol b/src_fixed/eth/contracts/MostL2.sol
+index 5ad7955..edc6ca5 100644
+--- a/eth/contracts/MostL2.sol
++++ b/src_fixed/eth/contracts/MostL2.sol
+@@ -61,6 +61,11 @@ contract MostL2 is AbstractMost {
+         __Ownable_init(owner);
+         __Pausable_init();
+ 
++        // 桥控代币在初始化时进入入站白名单
++        if (_bAzeroAddress != address(0)) {
++            supportedDestTokens[_bAzeroAddress] = true;
++        }
++
+         _pause();
+     }
+ 
+@@ -163,6 +168,9 @@ contract MostL2 is AbstractMost {
+         address _destTokenAddress = bytes32ToAddress(destTokenAddress);
+         address _destReceiverAddress = bytes32ToAddress(destReceiverAddress);
+ 
++        // 与 L1 同构：入站代币必须可识别，防止 override 绕过基类守卫
++        if (!_isSupportedDestToken(_destTokenAddress)) revert UnsupportedDestToken();
++
+         require(
+             !isLocalToken[_destTokenAddress],
+             "We dont bridge non local token"
