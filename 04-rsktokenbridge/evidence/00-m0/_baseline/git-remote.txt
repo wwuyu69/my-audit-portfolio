@@ -1,0 +1,15 @@
+﻿origin	https://github.com/rsksmart/tokenbridge.git (fetch)
+origin	https://github.com/rsksmart/tokenbridge.git (push)
+--- local branches ---
+* master
+--- tags (10) ---
+v3.0.1
+v3.0.1-Pre
+v3.0.0-beta.4
+v3.0.0-beta3
+3.0.0-beta2
+v3.0.0-beta2
+binance-prerelease
+v3.0.0-beta
+TOKENBRIDGE-2.0.0
+TOKENBRIDGE-1.2.0

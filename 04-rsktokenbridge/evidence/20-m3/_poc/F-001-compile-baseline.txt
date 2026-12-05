@@ -1,0 +1,158 @@
+﻿# 编译基线（M2 / 首次编译）
+# 生成时间: 2026-12-04T20:05:47.467Z
+
+## 环境
+  node            : v16.20.2
+  hardhat         : 2.9.3
+  solc            : 0.8.9+commit.e5eed63a（本地缓存二进制，sha256 校验通过）
+  evmVersion      : istanbul
+  optimizer       : enabled, runs=200
+  依赖安装方式    : npm install --no-package-lock --ignore-scripts（上游 lock 对 npm 8 不可解析，见记录）
+  产物目录        : _audit_cache/hh/artifacts（被审目录零写入）
+
+## 产物总览
+  合约产物数量    : 87
+  build-info 文件 : 6
+
+## 逐合约字节码哈希（关键合约）
+  Bridge                 bytecode= 20141B sha256=3dc09a24e9c0c82332a94ef2529b1832c188dac019609c5e54cef4a11e7c9e3c
+                         deployed= 20109B sha256=25d8bc3ed8328eeafd1e28ae1bea4aa52102cd2f55afd5a0a0b29885c43dbd45
+  BridgeV3               bytecode= 17112B sha256=1d73e27ac2cc6fc3be0e78c97a187ec089336c18871b712047fe09256e7b90e4
+                         deployed= 17080B sha256=5cdccb76908b51c0bae533674604e41ad39b164bfad68dbbd7fef98e13c47349
+  Federation             bytecode=  8031B sha256=278e8eaf2bdc40b61215489bff56b8233673f193c6f7417013c14828524ab1e3
+                         deployed=  7999B sha256=f89ec2e24c6c4d8852248d383b04ac27514d0b54b16cf82b42d29d37f5864910
+  FederationV2           bytecode=  6994B sha256=e32e36dcf3ddbacb6507cabcf14380d8a1b4477c71cd2d5682937888f14fcfaa
+                         deployed=  6962B sha256=afa99a4a4497fdcba0370834cf24798e97a2f941ee8dff2173ecd67ca8969e97
+  AllowTokensV0          bytecode=  3627B sha256=53dbba5a76cf98766d90113493bc74e4b2f45aa26b73949c1e16d5d2ebfc6cd8
+                         deployed=  3091B sha256=45748df68a6a302e57b375e166876d1a6fafe38224029d26eba1fedc8def124b
+  AllowTokensV1          bytecode=  9308B sha256=b125a3a29e1ca19b2f5fd6e750d3a1966f48ac21e9185cbf8ecd6604c0141c1c
+                         deployed=  9276B sha256=026a2fee4f05df046ec0b3f3c27bcfc107c8bc58b5ee1c84a187b6af09e2ee8b
+  MultiSigWallet         bytecode=  8428B sha256=7b37d01fb8f4cec73b0b55b12fc85a7f789dece38e892bbf3d37643287c953db
+                         deployed=  7384B sha256=46895dfb543656f4c30fdce8669a310f4ed0267316418df8cf9f6f51fdafcc61
+  SideToken              bytecode= 10160B sha256=cd3781280f70842880a0e03d7af70a032acb8b21558cdf948f9ac2673ed7bb28
+                         deployed=  8337B sha256=f48a053c461126f58378ec7850a7d1c6c7bfc535ff7738389c862b9caf5fab58
+  SideTokenV1            bytecode=  8436B sha256=86479b93804ad2a9d595ea1f5c4db41bfa2ffc61657f23e32cdb667603237fa1
+                         deployed=  6998B sha256=04324b7caed7a80183a4630e7adffca6489d84e26c22af60b0fb55d5d54a9598
+  SideTokenFactory       bytecode= 11457B sha256=bf7d99af66a6ccebf2f1bf1bc9aeb19a8132274ea9e9bcb595c1a670ab094d60
+                         deployed= 11354B sha256=327fa22a59e6957e39ad6199d52baa52b830a4e3b9f20a3586f40436b0122432
+  SideTokenFactoryV1     bytecode=  9718B sha256=ab9368869219402fa8015219dbde90b094359140df39d5c3f71935b846d173e2
+                         deployed=  9615B sha256=d837e123a598cf2a6d9fd188148315d3df58f9109724ad7541e62389fc99bfad
+  BridgeProxy            bytecode=  3479B sha256=43bb0a61e149af1280f55e25b8120fc7f0c05f3a16d851e70b6a1c612183858e
+                         deployed=  2114B sha256=46e1bd5e8db117a87f9b2ac570c1a5c00b95f25ae3a6b62ed5abba9e6aeffafa
+  AllowTokensProxy       bytecode=  3479B sha256=1b8cce279849c8233c876805537549a1bbc53058ed9180602de69fbe99205ddb
+                         deployed=  2114B sha256=92c99d8f6b05d4a846baecf8b9af73a4a44badef39d9f1f9132495c580022873
+  FederationProxy        bytecode=  3479B sha256=6524f010333b2ef131fb76ffef98c0b5f519c7a0d3ad46ed317ca40bf861df4c
+                         deployed=  2114B sha256=ae351140970aac8814d8162d2769dd3d33e64b47850de9d4a7df3ccbcd824551
+  ProxyAdmin             bytecode=  2050B sha256=79dec60e283fb064e3a8d73865b1faa540949723182117aa10056ac67c54b59b
+                         deployed=  1955B sha256=fff9c715898432a5e8295ec96a1cf20be823ff4deb0b1880ddd6f185aa674515
+  MainToken              bytecode=  3947B sha256=94807cb25de9c1f87100bda07eacc50f37e07d33fdffb9c8f3c1e345d31d7e47
+                         deployed=  2801B sha256=73bea4593cd2e1b527666dbf7f84f44d8b68f604df4cc70c75a420c21f3b5675
+  WRBTC                  bytecode=  2656B sha256=c89da387279af08de0db717c2e00e335906a0224424dcdce44829ec7ff8a9649
+                         deployed=  2307B sha256=f93cc897ef5a5c1435c8953bd4fe78357a70db02257e68d0d4416a61d77456a3
+
+## 与仓库内已提交 ABI 的比对（bridge/abi/*.json）
+  Bridge                       IDENTICAL  repo=79 entries / local=79
+  BridgeProxy                  IDENTICAL  repo=10 entries / local=10
+  BridgeV3                     IDENTICAL  repo=68 entries / local=68
+  ERC777                       IDENTICAL  repo=26 entries / local=26
+  Federation                   IDENTICAL  repo=35 entries / local=35
+  FederationProxy              IDENTICAL  repo=10 entries / local=10
+  FederationV2                 IDENTICAL  repo=33 entries / local=33
+  IERC20                       IDENTICAL  repo=8 entries / local=8
+  MainToken                    IDENTICAL  repo=15 entries / local=15
+  MultiSigWallet               IDENTICAL  repo=32 entries / local=32
+  ProxyAdmin                   IDENTICAL  repo=10 entries / local=10
+  SideToken                    IDENTICAL  repo=34 entries / local=34
+  SideTokenFactory             IDENTICAL  repo=5 entries / local=5
+  SideTokenFactoryV1           IDENTICAL  repo=5 entries / local=5
+  SideTokenV1                  IDENTICAL  repo=28 entries / local=28
+  TransparentUpgradeableProxy  IDENTICAL  repo=10 entries / local=10
+
+## 全部产物清单
+  Address                          141B  caf7ed2debc02455  bridge/contracts/zeppelin/utils/Address.sol
+  AllowTokensProxy                3479B  1b8cce279849c823  bridge/contracts/Proxies.sol
+  AllowTokensV0                   3627B  53dbba5a76cf9876  bridge/contracts/AllowTokens/AllowTokensV0.sol
+  AllowTokensV1                   9308B  b125a3a29e1ca19b  bridge/contracts/AllowTokens/AllowTokensV1.sol
+  AlternativeERC20Detailed        3282B  04fdb2dbd9df84e2  bridge/contracts/test/AlternativeERC20Detailed.sol
+  Bridge                         20141B  3dc09a24e9c0c823  bridge/contracts/Bridge/Bridge.sol
+  BridgeProxy                     3479B  43bb0a61e149af12  bridge/contracts/Proxies.sol
+  BridgeV3                       17112B  1d73e27ac2cc6fc3  bridge/contracts/Bridge/BridgeV3.sol
+  Context                            0B  a54942c8e365f378  bridge/contracts/zeppelin/GSN/Context.sol
+  EnumerableMap                    141B  82ca037dcce8487b  bridge/contracts/zeppelin/utils/EnumerableMap.sol
+  EnumerableSet                    141B  a2af759f6d126d5f  bridge/contracts/zeppelin/utils/EnumerableSet.sol
+  ERC1155                         5955B  6efb2282072055bb  bridge/contracts/zeppelin/token/ERC1155/ERC1155.sol
+  ERC1155Burnable                    0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC1155/ERC1155Burnable.sol
+  ERC1155Holder                   1136B  aeb3f7c5ce42183b  bridge/contracts/zeppelin/token/ERC1155/ERC1155Holder.sol
+  ERC1155Pausable                    0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC1155/ERC1155Pausable.sol
+  ERC1155Receiver                    0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC1155/ERC1155Receiver.sol
+  ERC165                             0B  a54942c8e365f378  bridge/contracts/zeppelin/introspection/ERC165.sol
+  ERC165Checker                    141B  53f498e399415260  bridge/contracts/zeppelin/introspection/ERC165Checker.sol
+  ERC20                           2015B  771b917b16ee5c09  bridge/contracts/zeppelin/token/ERC20/ERC20.sol
+  ERC20Detailed                      0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC20/ERC20Detailed.sol
+  ERC677TransferReceiver             0B  a54942c8e365f378  bridge/contracts/test/MainToken.sol
+  ERC721                          7078B  2bf081853fc2974c  bridge/contracts/zeppelin/token/ERC721/ERC721.sol
+  ERC721Burnable                     0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC721/ERC721Burnable.sol
+  ERC721Holder                     463B  dc5cb9e4fce35a90  bridge/contracts/zeppelin/token/ERC721/ERC721Holder.sol
+  ERC721Pausable                     0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC721/ERC721Pausable.sol
+  ERC777                          7794B  f1c30c773b3b11fe  bridge/contracts/zeppelin/token/ERC777/ERC777.sol
+  Federation                      8031B  278e8eaf2bdc40b6  bridge/contracts/Federation/Federation.sol
+  FederationProxy                 3479B  6524f010333b2ef1  bridge/contracts/Proxies.sol
+  FederationV2                    6994B  e32e36dcf3ddbacb  bridge/contracts/Federation/FederationV2.sol
+  IAllowTokens                       0B  a54942c8e365f378  bridge/contracts/interface/IAllowTokens.sol
+  IBridge                            0B  a54942c8e365f378  bridge/contracts/interface/IBridge.sol
+  IBridgeV3                          0B  a54942c8e365f378  bridge/contracts/Bridge/IBridgeV3.sol
+  IERC1155                           0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC1155/IERC1155.sol
+  IERC1155MetadataURI                0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC1155/IERC1155MetadataURI.sol
+  IERC1155Receiver                   0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC1155/IERC1155Receiver.sol
+  IERC1271                           0B  a54942c8e365f378  bridge/contracts/interface/IERC1271.sol
+  IERC165                            0B  a54942c8e365f378  bridge/contracts/zeppelin/introspection/IERC165.sol
+  IERC1820Implementer                0B  a54942c8e365f378  bridge/contracts/zeppelin/introspection/IERC1820Implementer.sol
+  IERC1820Registry                   0B  a54942c8e365f378  bridge/contracts/zeppelin/introspection/IERC1820Registry.sol
+  IERC20                             0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC20/IERC20.sol
+  IERC677Receiver                    0B  a54942c8e365f378  bridge/contracts/interface/IERC677Receiver.sol
+  IERC721                            0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC721/IERC721.sol
+  IERC721Enumerable                  0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC721/IERC721Enumerable.sol
+  IERC721Metadata                    0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC721/IERC721Metadata.sol
+  IERC721Receiver                    0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC721/IERC721Receiver.sol
+  IERC777                            0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC777/IERC777.sol
+  IERC777Recipient                   0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC777/IERC777Recipient.sol
+  IERC777Sender                      0B  a54942c8e365f378  bridge/contracts/zeppelin/token/ERC777/IERC777Sender.sol
+  IFederation                        0B  a54942c8e365f378  bridge/contracts/interface/IFederation.sol
+  Initializable                     92B  a090ca5cf3028adb  bridge/contracts/zeppelin/upgradable/Initializable.sol
+  ISideToken                         0B  a54942c8e365f378  bridge/contracts/interface/ISideToken.sol
+  ISideTokenFactory                  0B  a54942c8e365f378  bridge/contracts/interface/ISideTokenFactory.sol
+  IWrapped                           0B  a54942c8e365f378  bridge/contracts/interface/IWrapped.sol
+  LibEIP712                        141B  3b34e01a68caa004  bridge/contracts/lib/LibEIP712.sol
+  LibUtils                         141B  0851624d44d9fa30  bridge/contracts/lib/LibUtils.sol
+  LibUtilsHarness                 1874B  89f8b438f2cceb55  bridge/contracts/test/LibUtilsHarness.sol
+  MainToken                       3947B  94807cb25de9c1f8  bridge/contracts/test/MainToken.sol
+  MinterRole                         0B  a54942c8e365f378  bridge/contracts/zeppelin/access/roles/MinterRole.sol
+  mockERC677Receiver               566B  86bebf100770fd42  bridge/contracts/test/mockERC677Reciever.sol
+  mockERC777Recipient              785B  0ad71ef383e25f5e  bridge/contracts/test/mockERC777Recipient.sol
+  mockReceiveTokensCall           1653B  7a748f4127409680  bridge/contracts/test/mockReceiveTokensCall.sol
+  MultiSigWallet                  8428B  7b37d01fb8f4cec7  bridge/contracts/MultiSigWallet.sol
+  OpenSea721                      8620B  e147688758bf7595  bridge/contracts/test/nftbridge/OpenSea721.sol
+  OpenSeaEIP712Base                290B  e2fabba5a9ec2356  bridge/contracts/test/nftbridge/OpenSeaEIP712Base.sol
+  Ownable                            0B  a54942c8e365f378  bridge/contracts/zeppelin/ownership/Ownable.sol
+  Pausable                           0B  a54942c8e365f378  bridge/contracts/zeppelin/lifecycle/Pausable.sol
+  PauserRole                         0B  a54942c8e365f378  bridge/contracts/zeppelin/access/roles/PauserRole.sol
+  Proxy                              0B  a54942c8e365f378  bridge/contracts/zeppelin/upgradable/proxy/Proxy.sol
+  ProxyAdmin                      2050B  79dec60e283fb064  bridge/contracts/zeppelin/upgradable/proxy/ProxyAdmin.sol
+  ReentrancyGuard                  317B  324d80e30a88e179  bridge/contracts/zeppelin/upgradable/utils/ReentrancyGuard.sol
+  Roles                            141B  eaf647f95c820c7e  bridge/contracts/zeppelin/access/Roles.sol
+  SafeERC20                        141B  08d4c812047ded6f  bridge/contracts/zeppelin/token/ERC20/SafeERC20.sol
+  SafeMath                         141B  a994c6c1850e58d0  bridge/contracts/zeppelin/math/SafeMath.sol
+  Secondary                          0B  a54942c8e365f378  bridge/contracts/zeppelin/ownership/Secondary.sol
+  SideToken                      10160B  cd3781280f708428  bridge/contracts/SideToken/SideToken.sol
+  SideTokenFactory               11457B  bf7d99af66a6cceb  bridge/contracts/SideTokenFactory/SideTokenFactory.sol
+  SideTokenFactoryV1              9718B  ab9368869219402f  bridge/contracts/SideTokenFactory/SideTokenFactoryV1.sol
+  SideTokenV1                     8436B  86479b93804ad2a9  bridge/contracts/SideToken/SideTokenV1.sol
+  Strings                          141B  858624a0ffd43b1e  bridge/contracts/zeppelin/utils/Strings.sol
+  TestTokenCreator                 216B  71ef51c17ed3fbe1  bridge/contracts/test/nftbridge/TestTokenCreator.sol
+  TransparentUpgradeableProxy     3473B  9f568cbabf9e54d0  bridge/contracts/zeppelin/upgradable/proxy/TransparentUpgradeableProxy.sol
+  UpgradableOwnable               1043B  c3752e67f5c61be6  bridge/contracts/zeppelin/upgradable/ownership/UpgradableOwnable.sol
+  UpgradablePausable              1749B  76239aa2cda2ec66  bridge/contracts/zeppelin/upgradable/lifecycle/UpgradablePausable.sol
+  UpgradablePauserRole            1154B  ea745c940ab75fc2  bridge/contracts/zeppelin/upgradable/access/roles/UpgradablePauserRole.sol
+  UpgradableSecondary              844B  0804e80e183e7580  bridge/contracts/zeppelin/upgradable/ownership/UpgradableSecondary.sol
+  UpgradeableProxy                1779B  b9b7cf1ea945d311  bridge/contracts/zeppelin/upgradable/proxy/UpgradeableProxy.sol
+  WRBTC                           2656B  c89da387279af08d  bridge/contracts/test/WRBTC.sol

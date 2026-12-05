@@ -1,0 +1,12 @@
+﻿captured_at   : 2026-12-05T03:4x+08:00
+os            : Microsoft Windows NT 10.0.19041.0
+node          : v22.22.3
+npm           : 10.9.8
+git           : git version 2.56.1.windows.2  [D:\Git\cmd\git.exe]
+python        : Python 3.8.6
+solc          : 未全局安装；由 hardhat 0.8.9 编译管线下载
+forge/foundry : 未安装
+node engine   : package.json engines.node=16 / .nvmrc=16.14；本机默认 22.22.3（M1 前需切换）
+hardhat       : ^2.9.3（bridge/package.json）
+lockfile      : bridge/package-lock.json（受控且未修改）
+node_modules  : absent（未安装依赖）

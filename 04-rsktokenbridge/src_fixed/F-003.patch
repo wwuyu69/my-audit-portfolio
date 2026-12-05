@@ -1,0 +1,22 @@
+﻿diff --git a/src_fixed/F-001_Bridge.sol b/src_fixed/merged/Bridge.sol
+index 8bc2b44..9287b02 100644
+--- a/src_fixed/F-001_Bridge.sol
++++ b/src_fixed/merged/Bridge.sol
+@@ -498,6 +498,8 @@ contract Bridge is Initializable, IBridge, IERC777Recipient, UpgradablePausable,
+ 		uint256 decimals = LibUtils.getDecimals(_originalTokenAddress);
+ 		//As side tokens are ERC777 they will always have 18 decimals
+ 		uint256 formattedAmount = _amount.div(uint256(10) ** (18 - decimals));
++		// [F-003] 记账值必须对齐代币精度，避免整除截断静默吞掉余额
++		require(_amount.mod(uint256(10) ** (18 - decimals)) == 0, "Bridge: amount below token precision");
+ 		require(_fee <= formattedAmount, "Bridge: fee too high");
+ 		receivedAmount = formattedAmount.sub(_fee);
+ 		if (address(wrappedCurrency) == _originalTokenAddress) {
+@@ -599,6 +601,8 @@ contract Bridge is Initializable, IBridge, IERC777Recipient, UpgradablePausable,
+ 				uint256 modulo = amountMinusFees.mod(granularity);
+ 				fee = fee.add(modulo);
+ 				amountMinusFees = amountMinusFees.sub(modulo);
++				// [F-003] 净额低于一个精度单位时拒绝，避免取整把本金整体并入手续费
++				require(amountMinusFees >= granularity, "Bridge: net amount below granularity");
+ 				IERC777(tokenToUse).burn(amountMinusFees, userData);
+ 			}
+ 			emit Cross(

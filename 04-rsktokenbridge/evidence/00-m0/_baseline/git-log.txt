@@ -1,0 +1,20 @@
+﻿29f0ac0f93a9bb49e90d7cebae614e1236864fec|2026-01-13 16:58:48 -0300|Bernardo Codesido|Merge pull request #421 from rsksmart/bbp
+11c726dbd4b17ecb1144b38557808226df9ed67b|2026-01-12 15:20:58 -0300|Bernardo Codesido|Update Bug Bounty program info
+b97de2d8a51c8d21ef0eb209e4cec6874d18729a|2024-04-03 15:18:20 -0300|Bernardo Codesido|fix: Update bug bounty program handler, domains and response times (#399)
+ae45dcab0b6d7aa2f54d0859d95df8c6ca12bfc0|2024-04-02 10:05:48 +0200|Guilherme Soares|Merge pull request #401 from rsksmart/feature/updateCodeQL
+371de5e00460923528250937acf3ffea572204b0|2024-04-02 10:00:15 +0200|Guilherme Soares|feat: give job permissions
+4fb634ea1084f131bb5b82ecb65268f6f319720e|2024-04-02 09:54:42 +0200|Guilherme Soares|Merge pull request #400 from rsksmart/feature/updateCodeQL
+3ce85bdb63f20d48e788c5f986565dd40b6b3959|2024-04-02 09:49:27 +0200|Guilherme Soares|feat: changed to v3
+f48b41c4f6f667f763f5626cc4ac42120282bd17|2024-03-19 10:59:31 +0100|Guilherme Soares|Merge pull request #396 from rsksmart/feature/updateCodeQL
+f4974c995e771a8de62b01829ae9ed8c55e37241|2024-03-19 10:21:34 +0100|Guilherme Soares|fix(codeQL): fixed code QL, updated to v2
+7db6b2a6692e1637e174ba2da6c8ae60cc452227|2024-03-18 17:59:07 +0100|Guilherme Soares|Merge pull request #389 from rsksmart/feat/changeDependabotAction
+80a33f97076689296b47ed70aa2be9f9455e31fa|2024-03-18 17:50:48 +0100|Guilherme Soares|feat: change the folder where dependabot will run
+d4bbe17b67ca57b7c94c9f9858948d97e902e3c3|2024-03-18 10:45:47 +0100|Guilherme Soares|Merge pull request #386 from rsksmart/feat/changeDependabotAction
+e0750e8887d905f2e2a2cf725a513960f3db366a|2024-03-18 10:43:33 +0100|Guilherme Soares|feat: add new dependabot action
+0b8e7a7ac697e86a464efdfd3b7008ffee00d204|2023-09-26 15:06:30 +0100|MaximStanciu8|Merge pull request #377 from ulasanil/master
+aba7f0fda135384bbdab9bdaf861a72ea446fc08|2023-09-05 15:49:21 +0300|ulasanil|Update slither.yml
+3fdaed55a676e335e273b2029945c93ffafb3c1f|2023-09-05 15:40:49 +0300|ulasanil|Update slither.yml
+7bb91e99dc89521e444f811276e10807ef749a1e|2023-09-05 15:38:28 +0300|ulasanil|Update slither.yml
+f7792a752414b4d93aec5298eba4a9bd2d258845|2023-09-05 15:34:49 +0300|ulasanil|Create slither.yml
+2cb3041b2cfc37212705acd9ffb253ec550a67da|2023-08-28 15:32:30 +0100|MaximStanciu8|Merge pull request #376 from rsksmart/feature/GBI-1386-VULN-417
+76f941bc55ee55c2484c93944bd3add6a320ca2a|2023-08-28 16:11:57 +0300|Guilherme Soares|Fixed file names

@@ -1,0 +1,25 @@
+﻿diff --git a/bridge/contracts/Bridge/Bridge.sol b/src_fixed/F-001_Bridge.sol
+index 1e5d2e4..8bc2b44 100644
+--- a/bridge/contracts/Bridge/Bridge.sol
++++ b/src_fixed/F-001_Bridge.sol
+@@ -308,9 +308,10 @@ contract Bridge is Initializable, IBridge, IERC777Recipient, UpgradablePausable,
+ 
+ 	function claimFallback(ClaimData calldata _claimData) external override returns (uint256 receivedAmount) {
+ 		require(_msgSender() == senderAddresses[_claimData.transactionHash],"Bridge: invalid sender");
++		// [F-001] 发送方只获得「触发」权限，赔付对象必须保持为入金时声明的 to
+ 		receivedAmount = _claim(
+ 			_claimData,
+-			_msgSender(),
++			_claimData.to,
+ 			payable(address(0)),
+ 			0
+ 		);
+@@ -574,6 +575,8 @@ contract Bridge is Initializable, IBridge, IERC777Recipient, UpgradablePausable,
+ 		bytes memory userData,
+ 		uint256 destinationChainId
+ 	) internal whenNotUpgrading whenNotPaused nonReentrant {
++		// [F-001] 与 acceptTransfer 保持对称：零地址收款人一律拒绝，避免资产永久停滞
++		require(to != NULL_ADDRESS, "Bridge: Null To");
+ 		require(block.chainid != destinationChainId, "Bridge: destination chain id equal current chain id");
+ 		checkChainId(destinationChainId);
+ 		_setKnownTokenByChain(destinationChainId, tokenToUse, true);

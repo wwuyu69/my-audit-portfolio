@@ -1,0 +1,32 @@
+﻿# 基线完整性验证（以 HEAD 为唯一参照，排除审计自身产物的干扰）
+# 时间: 2026-12-05 03:41:50 +08:00
+
+## 1) 受控文件相对 HEAD 的差异（应为空）
+  <empty>
+
+## 2) 暂存区差异（应为空）
+  <empty>
+
+## 3) 已修改的受控文件列表（应为空）
+  <empty>
+
+## 4) 未跟踪且未被忽略的文件（应为空；审计目录已进 .git/info/exclude）
+  <empty>
+
+## 5) git status 简短形态
+## master...origin/master
+
+## 6) HEAD 树内条目数（应与受控文件数 304 一致）
+  304
+
+## 7) 被忽略项（matching，审计目录应出现在列表内但不影响纯净度）
+  !! 00-m0/
+  !! 10-m2/
+  !! 20-m3/
+  !! 30-report/
+  !! _audit_cache/
+  !! _quarantine/
+  !! src_fixed/
+  !! test/_holds_/
+  !! test/_poc_/
+  !! test/kit/

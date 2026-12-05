@@ -1,0 +1,25 @@
+﻿diff --git a/bridge/contracts/Federation/Federation.sol b/src_fixed/merged/Federation.sol
+index 9799d49..2177935 100644
+--- a/bridge/contracts/Federation/Federation.sol
++++ b/src_fixed/merged/Federation.sol
+@@ -110,9 +110,8 @@ contract Federation is Initializable, UpgradableOwnable, IFederation {
+ 		uint256 amountVotes = 0;
+ 
+     for (uint256 i = 0; i < members.length; i++) {
++      // [F-002] 仅统计绑定链上下文的票；无链 ID 的历史票不再参与计数
+       if (votes[transactionIdMultichain][members[i]]) {
+-        amountVotes += 1;
+-			} else if (votes[transactionId][members[i]]) {
+         amountVotes += 1;
+ 			}
+ 
+@@ -133,7 +132,8 @@ contract Federation is Initializable, UpgradableOwnable, IFederation {
+ 	}
+ 
+ 	function isVoted(bytes32 transactionId, bytes32 transactionIdMultichain) public view returns(bool) {
+-		return votes[transactionIdMultichain][_msgSender()] || votes[transactionId][_msgSender()];
++		// [F-002] 只认链上下文绑定后的票，历史票不再阻止成员重新投票
++		return votes[transactionIdMultichain][_msgSender()];
+ 	}
+ 
+ 	function shouldBeCurrentChainId(uint256 chainId) internal view {
