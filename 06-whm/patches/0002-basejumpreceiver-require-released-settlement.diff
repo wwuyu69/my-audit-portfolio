@@ -1,0 +1,136 @@
+diff --git a/contracts/src/basejump/BasejumpReceiver.sol b/contracts/src/basejump/BasejumpReceiver.sol
+index f2347ee..1a8a03c 100644
+--- a/contracts/src/basejump/BasejumpReceiver.sol
++++ b/contracts/src/basejump/BasejumpReceiver.sol
+@@ -5,6 +5,9 @@ import {IWormhole} from "wormhole-solidity-sdk/interfaces/IWormhole.sol";
+ 
+ import {MessageReceiver} from "../MessageReceiver.sol";
+ 
++import {INttManager} from "../ntt/interfaces/INttManager.sol";
++import {NttPayload} from "../ntt/NttPayload.sol";
++
+ import {IBasejumpLanding} from "./interfaces/IBasejumpLanding.sol";
+ import {IBasejumpPayload} from "./interfaces/IBasejumpPayload.sol";
+ import {IBasejumpReceiver} from "./interfaces/IBasejumpReceiver.sol";
+@@ -15,22 +18,93 @@ import {IBasejumpReceiver} from "./interfaces/IBasejumpReceiver.sol";
+ /// @dev Initialized through the inherited `MessageReceiver.initialize(wormhole)`. Delivery is
+ ///      same-chain, so a landing revert unwinds `receiveMessage` and `processedVaas` is never
+ ///      written — the VAA stays redeemable and no owner power to replay one is needed.
++///
++///      AUDIT PATCH (S-01): the payout is now funded by a settlement that is proven to have
++///      released. The source emitter's ordering argument ("settlement precedes publication") only
++///      binds the source chain: NTT marks a message executed before the inbound rate limiter runs,
++///      so a settlement can be delivered and still release nothing. `attestSettlement` reads the
++///      settlement VAA, checks the manager's own record, and credits this corridor's ledger; the
++///      fast path pays out of that ledger and nothing else. Same shape as `IntentReceiver` and
++///      `IntentForwarder`, split in two so the fast path can still be delivered by whoever holds
++///      it.
+ contract BasejumpReceiver is MessageReceiver, IBasejumpReceiver, IBasejumpPayload {
++    using NttPayload for bytes;
++
+     /// @notice Landing pool on this chain.
+     bytes32 public landing;
+ 
++    /// @notice The NTT manager this corridor's settlements are proven against. Owner-set; there is
++    ///         no default, and attestation refuses until it is set.
++    address public nttManager;
++
++    /// @notice Precision of the payout asset. The settlement carries NTT's trimmed amount, so the
++    ///         credit is only expressible in the asset's own units once this is known.
++    uint8 public payoutDecimals;
++
++    /// @notice Released settlement value per (source chain, transfer sequence), in the payout
++    ///         asset's units. Drawn down by payouts; never restored.
++    mapping(uint16 => mapping(uint64 => uint256)) public settlementCredit;
++
++    /// @notice Settlement digests already counted, so one released settlement cannot credit twice.
++    mapping(bytes32 => bool) public attestedSettlement;
++
++    error SettlementNotAttested(uint16 sourceChain, uint64 transferSequence);
++    error SettlementNotReleased(uint64 sequence);
++    error SettlementAlreadyCounted(uint64 sequence);
++    error WrongSettlementRecipient(bytes32 to);
++    error InvalidSettlement(string reason);
++    error NotConfigured();
++
++    event SettlementAttested(uint16 indexed sourceChain, uint64 indexed sequence, uint256 amount);
++
+     /// @inheritdoc IBasejumpReceiver
+     function completeTransfer(bytes memory vaa) external {
+         receiveMessage(vaa);
+     }
+ 
+-    // ─── Internal ────────────────────────────────────────────────
++    // ─── Settlement ─────────────────────────────────────────────
++
++    /// @notice Count a settlement that has actually released into this chain's manager.
++    /// @dev Permissionless: the VAA is public once signed, and counting it can only ever make a
++    ///      payout possible for the recipient the source emitter named. Reads the manager rather
++    ///      than inferring release from delivery — `isMessageExecuted` is set before the inbound
++    ///      limiter runs, and a queued transfer releases nothing.
++    function attestSettlement(bytes calldata vaa) external {
++        if (nttManager == address(0)) revert NotConfigured();
++
++        (IWormhole.VM memory vm, bool valid, string memory reason) = wormhole.parseAndVerifyVM(vaa);
++        if (!valid) revert InvalidSettlement(reason);
++
++        NttPayload.Transfer memory transfer = vm.payload.transferOf();
++        if (transfer.to != landing) revert WrongSettlementRecipient(transfer.to);
++
++        bytes32 digest = keccak256(abi.encodePacked(vm.emitterChainId, transfer.message));
++        INttManager manager = INttManager(nttManager);
++        if (!manager.isMessageExecuted(digest) || manager.getInboundQueuedTransfer(digest).txTimestamp != 0) {
++            revert SettlementNotReleased(transfer.sequence);
++        }
++        if (attestedSettlement[digest]) revert SettlementAlreadyCounted(transfer.sequence);
++
++        uint256 amount = _inPayoutUnits(transfer.amount, transfer.decimals);
++        attestedSettlement[digest] = true;
++        settlementCredit[vm.emitterChainId][transfer.sequence] = amount;
++
++        emit SettlementAttested(vm.emitterChainId, transfer.sequence, amount);
++    }
++
++    // ─── Internal ───────────────────────────────────────────────
+ 
+     function _processMessage(IWormhole.VM memory vm) internal override {
+         if (landing == bytes32(0)) revert LandingNotSet();
+ 
+         TransferPayload memory transfer = abi.decode(vm.payload, (TransferPayload));
+ 
++        uint256 credit = settlementCredit[vm.emitterChainId][transfer.transferSequence];
++        if (credit < transfer.amount) {
++            revert SettlementNotAttested(vm.emitterChainId, transfer.transferSequence);
++        }
++        settlementCredit[vm.emitterChainId][transfer.transferSequence] = credit - transfer.amount;
++
+         IBasejumpLanding(address(uint160(uint256(landing)))).transfer(
+             transfer.sourceAsset, transfer.amount, transfer.recipient, transfer.data
+         );
+@@ -38,9 +112,26 @@ contract BasejumpReceiver is MessageReceiver, IBasejumpReceiver, IBasejumpPayloa
+         emit TransferProcessed(transfer.sourceAsset, transfer.amount, transfer.recipient);
+     }
+ 
++    /// @dev NTT trims to `min(8, srcDp, dstDp)`; the payout is denominated in the asset's own units.
++    function _inPayoutUnits(uint64 amount, uint8 decimals_) private view returns (uint256) {
++        uint8 target = payoutDecimals;
++        if (decimals_ >= target) return uint256(amount) / 10 ** (decimals_ - target);
++        return uint256(amount) * 10 ** (target - decimals_);
++    }
++
+     // ─── Admin ───────────────────────────────────────────────────
+ 
+     function setLanding(bytes32 _landing) external onlyOwner {
+         landing = _landing;
+     }
++
++    /// @notice Point settlement proofs at this corridor's NTT manager.
++    function setNttManager(address _nttManager) external onlyOwner {
++        nttManager = _nttManager;
++    }
++
++    /// @notice Precision of the asset the landing pays out.
++    function setPayoutDecimals(uint8 _payoutDecimals) external onlyOwner {
++        payoutDecimals = _payoutDecimals;
++    }
+ }

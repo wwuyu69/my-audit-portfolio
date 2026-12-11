@@ -1,0 +1,50 @@
+Compiling 122 files with Solc 0.8.34
+Solc 0.8.34 finished in 3.42s
+Compiler run successful!
+forge.exe : Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local 
+system when published. Review the metadata before sharing or verifying these artifacts.
+所在位置 行:8 字符: 10
++   $out = & forge test 2>&1
++          ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: Solidi...hese artifacts.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Ran 5 tests for test/_holds_/T01_settlement_attested_payout.t.sol:T01_SettlementAttestedPayout
+[PASS] test_HOLDS_attestation_refused_for_another_recipient() (gas: 257985)
+[FAIL: HOLDS: wrong refusal: <no revert data>] test_HOLDS_attestation_refused_when_inbound_queue_holds_it() (gas: 318795)
+[FAIL: HOLDS: wrong refusal: <no revert data>] test_HOLDS_attestation_refused_when_manager_has_not_executed() (gas: 294213)
+[FAIL: HOLDS: first attestation] test_HOLDS_one_settlement_funds_one_payout() (gas: 263696)
+[FAIL: HOLDS: payout must be refused while no settlement is attested] test_HOLDS_payout_refused_until_settlement_attested() (gas: 472193)
+Suite result: FAILED. 1 passed; 4 failed; 0 skipped; finished in 4.41ms (2.79ms CPU time)
+
+Ran 3 tests for test/_holds_/T02_zero_emitter_rejected_by_psm.t.sol:T02_ZeroEmitterRejectedByPsm
+[PASS] test_HOLDS_facilitator_mints_nothing_for_a_zero_emitter_message() (gas: 8046207)
+[PASS] test_HOLDS_vault_refills_nothing_for_a_zero_emitter_message() (gas: 10990368)
+[PASS] test_HOLDS_vault_refuses_before_the_emitter_is_bound() (gas: 11004820)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 6.08ms (5.43ms CPU time)
+
+Ran 3 tests for test/_poc_/T02_zero_emitter_accepted.t.sol:T02_ZeroEmitterAccepted
+[PASS] test_POC_bound_chain_rejects_zero_emitter() (gas: 2630873)
+[PASS] test_POC_landing_pays_out_for_a_zero_emitter_message() (gas: 6780294)
+[PASS] test_POC_oracle_accepts_a_zero_emitter_price() (gas: 2955882)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 7.61ms (3.06ms CPU time)
+
+Ran 2 tests for test/_poc_/T01_settlement_unbound_payout.t.sol:T01_SettlementUnboundPayout
+[PASS] test_POC_payout_without_any_settlement() (gas: 495031)
+[PASS] test_POC_replay_is_the_only_guard() (gas: 542972)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.37ms (573.00µs CPU time)
+
+Ran 4 test suites in 12.46ms (19.47ms CPU time): 9 tests passed, 4 failed, 0 skipped (13 total tests)
+
+Failing tests:
+Encountered 4 failing tests in test/_holds_/T01_settlement_attested_payout.t.sol:T01_SettlementAttestedPayout
+[FAIL: HOLDS: wrong refusal: <no revert data>] test_HOLDS_attestation_refused_when_inbound_queue_holds_it() (gas: 318795)
+[FAIL: HOLDS: wrong refusal: <no revert data>] test_HOLDS_attestation_refused_when_manager_has_not_executed() (gas: 294213)
+[FAIL: HOLDS: first attestation] test_HOLDS_one_settlement_funds_one_payout() (gas: 263696)
+[FAIL: HOLDS: payout must be refused while no settlement is attested] test_HOLDS_payout_refused_until_settlement_attested() (gas: 472193)
+
+Encountered a total of 4 failing tests, 9 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 4 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

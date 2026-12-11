@@ -1,0 +1,17 @@
+diff --git a/contracts/src/MessageReceiver.sol b/contracts/src/MessageReceiver.sol
+index 976068e..03b68b9 100644
+--- a/contracts/src/MessageReceiver.sol
++++ b/contracts/src/MessageReceiver.sol
+@@ -61,6 +61,12 @@ contract MessageReceiver is Initializable, UUPSUpgradeable {
+     }
+ 
+     function _onlyAuthorizedEmitter(uint16 sourceChain, bytes32 sourceAddress) internal view {
++        // The mapping reads zero on every chain nobody bound, so an equality test alone treats
++        // "unset" as "authorized to the zero emitter". Both PSM contracts guard that default in
++        // their own frames (HollarBaseVault, HollarBaseFacilitator); the other inheritors did not.
++        // Refusing a zero emitter here closes the default for all of them at once, and costs no
++        // storage: a real emitter is never the zero address.
++        if (sourceAddress == bytes32(0)) revert NotAuthorizedEmitter();
+         if (authorizedEmitters[sourceChain] != sourceAddress) revert NotAuthorizedEmitter();
+     }
+ 
