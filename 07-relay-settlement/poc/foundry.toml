@@ -1,0 +1,21 @@
+[profile.default]
+# 测试代码随本目录提供；被测源码不随附，按 poc/README.md 的说明放入 vendor/。
+src = "test"
+test = "test"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = false
+bytecode_hash = "none"
+cbor_metadata = false
+allow_paths = ["vendor"]
+remappings = [
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+  "solady/=lib/solady/src/",
+  "relay-chain/=vendor/relay-chain/",
+  "depository-evm/=vendor/depository-evm/",
+]
+
+[fuzz]
+runs = 64

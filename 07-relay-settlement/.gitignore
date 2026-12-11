@@ -1,0 +1,6 @@
+# 依赖与被测源码不随附，只保留测试代码
+out/
+cache/
+broadcast/
+lib/
+vendor/

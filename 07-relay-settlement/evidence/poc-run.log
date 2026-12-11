@@ -1,0 +1,44 @@
+﻿forge : Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local syst
+em when published. Review the metadata before sharing or verifying these artifacts.
+所在位置 行:4 字符: 1
++ forge test 2>&1 | Out-File -FilePath "$root\20-m2\raw\poc-run.log" -E ...
++ ~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: Solidi...hese artifacts.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+No files changed, compilation skipped
+
+Ran 2 tests for test/Poc_GatewayRotation.t.sol:PocGatewayRotation
+[PASS] test_rotationEmitsNothing() (gas: 40851)
+[PASS] test_rotationLeavesExistingCreditsBehind() (gas: 306732)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.41ms (401.70µs CPU time)
+
+Ran 3 tests for test/Poc_ResolverSweep.t.sol:PocResolverSweep
+[PASS] test_arbitraryCallRunsAsResolver() (gas: 301940)
+[PASS] test_leftoverDustIsClaimableByAnyone() (gas: 1400864)
+[PASS] test_noCallerCheckOnExecute() (gas: 44189)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.03ms (464.30µs CPU time)
+
+Ran 2 tests for test/Poc_IdempotencyStore.t.sol:PocIdempotencyStore
+[PASS] test_oneBrittleSourceHaltsAllSettlement() (gas: 396192)
+[PASS] test_settlementWorksBeforeSource() (gas: 1376473)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.23ms (1.08ms CPU time)
+
+Ran 3 tests for test/Poc_SilentRotation.t.sol:PocSilentRotation
+[PASS] test_payloadBuilderRotationIsObservable() (gas: 87456)
+[PASS] test_rotationIsSingleStepAndImmediate() (gas: 58289)
+[PASS] test_setAllocatorEmitsNothing() (gas: 46676)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 999.30µs (213.90µs CPU time)
+
+Ran 3 tests for test/Poc_LighterFee.t.sol:PocLighterFee
+[PASS] test_payloadCarriesFeeButBuilderReportsZero() (gas: 75084)
+[PASS] test_repeatableUnrecoveredOutflow() (gas: 2171915)
+[PASS] test_withdrawalChargesNoFeeOnHub() (gas: 738904)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 4.81ms (1.96ms CPU time)
+
+Ran 2 tests for test/Poc_InboxTokenId.t.sol:PocInboxTokenId
+[PASS] test_mintAcceptsArbitraryHubTokenId() (gas: 1389642)
+[PASS] test_mintWithCanonicalIdMatchesWithdrawalPath() (gas: 1378507)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.07ms (795.20µs CPU time)
+
+Ran 6 test suites in 7.87ms (12.55ms CPU time): 15 tests passed, 0 failed, 0 skipped (15 total tests)
